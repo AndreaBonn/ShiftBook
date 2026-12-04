@@ -1,0 +1,86 @@
+[English](./README.md) | **Italiano**
+
+<img src="./docs/assets/logo.png" alt="Logo di ShiftBook" width="96">
+
+# ShiftBook
+
+Il calendario dei turni per chi lavora per più committenti: ogni lavoro con il suo colore, un avviso quando due turni si scontrano o non lasciano il tempo di spostarsi da un posto all'altro, e a fine mese le ore e la paga, pronte per la fattura.
+
+**[Apri l'app](https://shiftbook-by-bonn.web.app)**: registrati con la tua email o con l'account Google e usala dal telefono o dal computer. Niente da scaricare dagli store.
+
+![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
+![Web app](https://img.shields.io/badge/web%20app-installabile-0b6e5f)
+![Lingue](https://img.shields.io/badge/lingue-IT%20%7C%20EN%20%7C%20PL-555)
+
+![Vista settimana con quattro lavori, un turno da confermare e un conflitto di spostamento](./docs/assets/it/calendar-week-desktop.png)
+
+## A chi serve
+
+A liberi professionisti e lavoratori autonomi che dividono la settimana fra committenti e luoghi diversi: la clinica al mattino, un turno in ospedale, qualche ora di telemedicina da casa, visite a domicilio pagate a prestazione. ShiftBook prende il posto del foglio Excel dove di solito finiscono quelle ore.
+
+## Cosa puoi fare
+
+### Vedere tutta la settimana a colpo d'occhio
+
+Ogni lavoro ha il suo colore. Il calendario ha le viste giorno, settimana e mese, e sul telefono la settimana mostra tre giorni alla volta. Tocca o trascina su una fascia vuota per aggiungere un turno, tocca un turno per modificarlo.
+
+<p>
+  <img src="./docs/assets/it/calendar-week-phone.png" alt="Settimana di tre giorni sul telefono" width="260">
+  <img src="./docs/assets/it/day-agenda-phone.png" alt="Agenda del giorno con un turno da confermare e uno non svolto" width="260">
+</p>
+
+### Accorgerti prima di prendere troppi impegni
+
+ShiftBook confronta ogni turno con gli altri. Ti avvisa quando due turni si sovrappongono e quando fra l'uno e l'altro c'è meno tempo di quello che serve per spostarti fra i due luoghi. I tempi di spostamento li imposti una volta, per ogni coppia di luoghi. L'avviso non ti blocca mai: cambi turno ed eccezioni capitano, e puoi salvare comunque.
+
+<img src="./docs/assets/it/shift-form-phone.png" alt="Modulo del turno con un conflitto di spostamento" width="300">
+
+### Chiudere il mese in un minuto
+
+I turni passati chiedono una conferma con un tocco: svolto, non svolto oppure orari diversi. Il riepilogo mostra poi, per ogni lavoro e in totale, le ore svolte, le ore ancora pianificate, il lordo e un netto stimato in base all'aliquota che imposti per ogni lavoro.
+
+![Riepilogo mensile con ore, lordo e netto stimato per lavoro](./docs/assets/it/summary-desktop.png)
+
+### Passare i numeri al commercialista
+
+Scarica il mese in CSV, nel formato che si aspettano i fogli di calcolo in italiano (punto e virgola e virgola decimale) o in quello internazionale, oppure stampalo in PDF, per tutti i lavori o per uno solo, da allegare alla fattura.
+
+![Mese stampabile per la fattura](./docs/assets/it/print-desktop.png)
+
+### Essere pagato come vieni pagato
+
+Tariffa oraria, importo fisso a turno o importo a prestazione: ogni lavoro ha il suo modello di paga, in euro o in zloty polacchi. I totali in valute diverse restano separati.
+
+<img src="./docs/assets/it/jobs-phone.png" alt="Lavori con paga oraria, a turno e a prestazione" width="300">
+
+### Funziona offline, su ogni dispositivo
+
+Aggiungi un turno dal telefono senza campo: resta salvato sul dispositivo e si sincronizza appena torna la connessione, e gli stessi dati compaiono sul computer. Aggiungi ShiftBook alla schermata Home per usarlo come un'app installata.
+
+## Per iniziare
+
+1. Apri [shiftbook-by-bonn.web.app](https://shiftbook-by-bonn.web.app) e crea un account con la tua email o con Google.
+2. Crea il primo lavoro: nome, colore, luogo e paga.
+3. Aggiungi i turni, poi a fine mese apri il Riepilogo.
+
+La [guida utente](./docs/user-guide.it.md) spiega ogni schermata passo per passo.
+
+## I tuoi dati
+
+I tuoi turni e i tuoi guadagni li vedi solo tu: non c'è un pannello di amministrazione e non ci sono analytics né pubblicità. I dati stanno su Google Firebase, nella region europea. Dal profilo puoi scaricare tutti i tuoi dati in un file JSON o cancellare l'account con tutto quello che contiene. I dettagli sono in [SECURITY.it.md](./SECURITY.it.md).
+
+## Lingue
+
+Italiano, inglese e polacco, con tema chiaro e scuro.
+
+## Sicurezza
+
+Per segnalare una vulnerabilità, consulta [SECURITY.it.md](./SECURITY.it.md).
+
+## Licenza
+
+Rilasciato con licenza Apache 2.0. Vedi [LICENSE](./LICENSE).
+
+## Supporta il progetto
+
+Se ShiftBook ti è utile, lascia una stella a questo repository su GitHub: aiuta altri professionisti a trovarlo.
