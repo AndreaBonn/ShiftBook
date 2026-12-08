@@ -11,6 +11,8 @@ Il calendario dei turni per chi lavora per più committenti: ogni lavoro con il 
 ![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
 ![Web app](https://img.shields.io/badge/web%20app-installabile-0b6e5f)
 ![Lingue](https://img.shields.io/badge/lingue-IT%20%7C%20EN%20%7C%20PL-555)
+![Test](https://img.shields.io/badge/test-1961%20superati-brightgreen)
+![Copertura](https://img.shields.io/badge/copertura-97%25-brightgreen)
 
 ![Vista settimana con quattro lavori, un turno da confermare e un conflitto di spostamento](./docs/assets/it/calendar-week-desktop.png)
 

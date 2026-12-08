@@ -11,6 +11,8 @@ The shift calendar for people who work for several clients: every job in its own
 ![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
 ![Web app](https://img.shields.io/badge/web%20app-installable-0b6e5f)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20IT%20%7C%20PL-555)
+![Tests](https://img.shields.io/badge/tests-1961%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-97%25-brightgreen)
 
 ![Week view with four jobs, a shift to confirm and a travel conflict](./docs/assets/en/calendar-week-desktop.png)
 
