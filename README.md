@@ -83,4 +83,12 @@ Released under the Apache License 2.0. See [LICENSE](./LICENSE).
 
 ## Support the project
 
-If ShiftBook is useful to you, consider giving this repository a star on GitHub: it helps other freelancers find it.
+ShiftBook is free to use. If it helps you and you want to give something back, you can leave a tip via PayPal. The amount is up to you and it is entirely optional.
+
+<div align="center">
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/AndreaBonacci19)
+
+</div>
+
+You can also give this repository a star on GitHub: it helps other freelancers find it.
