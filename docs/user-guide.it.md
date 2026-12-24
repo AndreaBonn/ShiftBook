@@ -23,6 +23,7 @@ Come usare [ShiftBook](https://shiftbook-by-bonn.web.app), dal primo accesso all
 13. [Uso offline e installazione](#13-uso-offline-e-installazione)
 14. [I tuoi dati: export e cancellazione dell'account](#14-i-tuoi-dati-export-e-cancellazione-dellaccount)
 15. [Problemi frequenti](#15-problemi-frequenti)
+16. [ShiftBook e gli assistenti AI (MCP)](#16-shiftbook-e-gli-assistenti-ai-mcp)
 
 ## 1. Prima di iniziare
 
@@ -247,6 +248,194 @@ La cancellazione rimuove l'account e tutti i suoi dati, sul server e sul disposi
 | "Per sicurezza esci, accedi di nuovo e riprova" | Alcune azioni, come cancellare l'account, richiedono un accesso recente |
 
 Domande sui tuoi dati o sul servizio: andreabonacci95@protonmail.com.
+
+## 16. ShiftBook e gli assistenti AI (MCP)
+
+### Che cos'è
+
+ShiftBook MCP è un piccolo programma che gira sul tuo computer e permette a un assistente AI compatibile con MCP (Claude Code, Claude Desktop e altri) di lavorare con i tuoi lavori e i tuoi turni. MCP è il protocollo con cui un assistente chiama strumenti esterni.
+
+Non c'è un server di ShiftBook in mezzo. Il programma accede a Firebase con il tuo account e passa dalle stesse regole di sicurezza dell'app. Lo scarichi, lo configuri una volta e lo registri nel tuo assistente. È facoltativo: se non lo usi, dell'app non perdi niente.
+
+### Cosa fa e cosa non fa
+
+Può:
+
+- elencare i tuoi lavori, i turni di un intervallo di date e il riepilogo di un mese, calcolato come lo calcola l'app;
+- importare i turni di un calendario: prima li controlla (sovrapposizioni, turni già presenti nell'account, avvisi), ti mostra un'anteprima e scrive solo dopo la tua conferma;
+- segnare come svolto o non svolto un turno passato;
+- scrivere o togliere la nota di un turno.
+
+Non può cancellare turni, cambiare gli orari di un turno esistente, né modificare lavori, luoghi, tempi di spostamento e impostazioni.
+
+Tre cose da sapere:
+
+- **Scrive nel tuo account.** A differenza di un collegamento in sola lettura, questo aggiunge turni e cambia stato e note dei turni.
+- **I turni importati nascono pianificati,** anche quando sono nel passato. Li confermi dopo, nell'app o chiedendolo all'assistente.
+- **I turni già confermati restano bloccati.** L'assistente può segnare come svolto o non svolto solo un turno pianificato la cui ora di fine è già passata. Per un turno già confermato o segnato come non svolto la correzione si fa nell'app. La nota, invece, si può cambiare su un turno in qualunque stato.
+
+### Requisiti
+
+- **Node.js 20 o successivo.** Si scarica da [nodejs.org](https://nodejs.org); `node --version` dice quale versione è installata.
+- **Linux o macOS.** Su Windows si usa dentro WSL.
+- Un account ShiftBook con email e password, con l'email verificata. Senza verifica l'app e il programma rifiutano di salvare qualsiasi cosa. Se entri nell'app solo con Google non hai una password di ShiftBook, e il programma non ha modo di accedere.
+- Un assistente compatibile con MCP, per esempio Claude Code o Claude Desktop.
+
+### Installa e verifica
+
+I comandi si scrivono nel Terminale. Scarica i file dall'ultima release e controlla che il programma sia quello pubblicato:
+
+```bash
+mkdir -p ~/.local/share/shiftbook-mcp && cd ~/.local/share/shiftbook-mcp
+curl -LO https://github.com/AndreaBonn/ShiftBook/releases/latest/download/shiftbook-mcp.mjs
+curl -LO https://github.com/AndreaBonn/ShiftBook/releases/latest/download/shiftbook-mcp.mjs.sha256
+```
+
+Poi il controllo, con la riga del tuo sistema:
+
+```bash
+shasum -a 256 -c shiftbook-mcp.mjs.sha256   # macOS
+```
+
+```bash
+sha256sum -c shiftbook-mcp.mjs.sha256       # Linux
+```
+
+Il controllo deve rispondere `OK`. Se non risponde così, cancella il file e scaricalo di nuovo: non usarlo. Tutti i comandi che seguono si lanciano da questa stessa cartella: se riapri il Terminale, scrivi prima `cd ~/.local/share/shiftbook-mcp`. `node shiftbook-mcp.mjs --version` mostra la versione e `--help` elenca i comandi. I componenti di terzi che contiene sono elencati in `THIRD_PARTY_LICENSES.txt`, allegato alla stessa release.
+
+### Configura le credenziali con `init`
+
+```bash
+node shiftbook-mcp.mjs init
+```
+
+Il comando legge dal sito di ShiftBook la configurazione pubblica dell'app, quindi serve la connessione a internet. Poi:
+
+1. chiede email e password di ShiftBook e prova l'accesso;
+2. salva il file delle credenziali in `~/.config/shiftbook-mcp/credentials.json`, leggibile solo da te (permessi 600, cartella 700);
+3. stampa il comando per registrare il programma in Claude Code e il blocco JSON per Claude Desktop, con i percorsi reali del tuo computer.
+
+Se il file delle credenziali esiste già, per esempio perché hai cambiato password, `init` chiede prima se sostituirlo: rispondi `s`, poi chiudi e riapri l'assistente perché usi le credenziali nuove. Con qualsiasi altra risposta, o se l'accesso non riesce, il file vecchio resta com'era.
+
+### Collegalo a Claude Code
+
+Copia il comando che `init` ha stampato. Ha questa forma:
+
+```bash
+claude mcp add shiftbook -e SHIFTBOOK_CREDENTIALS_PATH=<percorso del file delle credenziali> -- node <percorso di shiftbook-mcp.mjs>
+```
+
+Il programma va registrato senza altri argomenti. `claude mcp list` deve mostrare `shiftbook` come connesso.
+
+### Collegalo a Claude Desktop
+
+Claude Desktop legge i server MCP dal file `claude_desktop_config.json`, che si apre con **Settings > Developer > Edit Config**. Su disco si trova in:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+Se il file è vuoto o non ha la voce `"mcpServers"`, incolla tutto il blocco che `init` ha stampato. Se `"mcpServers"` c'è già, copia solo la parte `"shiftbook": { ... }` e incollala dentro la voce esistente, separata dagli altri server da una virgola. I percorsi devono essere completi: dentro il JSON la tilde `~` non viene espansa. Forma del blocco, su macOS:
+
+```json
+{
+  "mcpServers": {
+    "shiftbook": {
+      "command": "node",
+      "args": ["/Users/<tuo-nome>/.local/share/shiftbook-mcp/shiftbook-mcp.mjs"],
+      "env": {
+        "SHIFTBOOK_CREDENTIALS_PATH": "/Users/<tuo-nome>/.config/shiftbook-mcp/credentials.json"
+      }
+    }
+  }
+}
+```
+
+Con un altro server già presente, il risultato ha questa forma (la virgola sta dopo la graffa che chiude il server precedente):
+
+```json
+{
+  "mcpServers": {
+    "altro-server": { "command": "..." },
+    "shiftbook": {
+      "command": "node",
+      "args": ["..."],
+      "env": { "SHIFTBOOK_CREDENTIALS_PATH": "..." }
+    }
+  }
+}
+```
+
+Salva il file, chiudi Claude Desktop del tutto (su macOS Cmd+Q, non basta chiudere la finestra) e riaprilo. Per controllare che funzioni chiedi "Quali lavori ho impostato?": se risponde con i tuoi lavori il collegamento c'è.
+
+### Fai chiedere conferma sulle tre azioni che scrivono
+
+Quattro degli strumenti leggono soltanto: `list_jobs`, `list_shifts`, `month_summary` e `preview_shifts` (che calcola un'anteprima senza salvarla). Tre scrivono nel tuo account: `apply_preview` (aggiunge i turni di un'anteprima), `set_shift_status` (segna un turno come svolto o non svolto) e `set_shift_note` (scrive o toglie una nota). Configura l'assistente perché ti chieda il permesso ogni volta che usa questi tre, e non metterli in un elenco di approvazione automatica: quando l'assistente chiede se consentire uno strumento, per questi tre consenti una volta sola, mai sempre. Il programma garantisce di scrivere esattamente l'anteprima che ha prodotto; che tu l'abbia vista lo garantisce la conferma dell'assistente.
+
+### Esempi di richieste
+
+- "Aggiungi questi turni di gennaio al mio calendario" (con la foto o il PDF dell'orario di lavoro allegato)
+- "Quanti turni ho a marzo?"
+- "Quali lavori ho impostato?"
+- "Fammi vedere i miei turni dall'1 al 15 febbraio."
+- "Riassumi febbraio: ore e paga per ogni lavoro."
+- "Segna come svolto il turno di martedì sera."
+- "Aggiungi la nota 'chiedere le chiavi' al turno di sabato."
+
+### Come funziona l'aggiunta dei turni
+
+1. L'assistente legge il calendario che gli dai e chiede al programma un'anteprima. Non viene scritto ancora niente.
+2. Ti mostra l'anteprima: i turni che aggiungerebbe, quelli saltati perché sono già nel tuo account (stesso lavoro, stesso inizio e stessa fine), le sovrapposizioni e i turni troppo vicini per spostarsi fra i luoghi, e quelli che sono nel passato.
+3. La leggi, chiedi le correzioni se servono, poi confermi. Solo allora i turni vengono scritti, tutti insieme.
+
+Sovrapposizioni e conflitti di spostamento vengono segnalati e non bloccano la scrittura, come nell'app. Un'anteprima vale 15 minuti e solo nella sessione che l'ha prodotta. Se nel frattempo i tuoi dati sono cambiati, per esempio perché hai modificato un turno dal telefono, il programma rifiuta di scrivere e l'assistente chiede una nuova anteprima. Se la connessione cade durante la scrittura, ripetere la conferma sulla stessa anteprima non crea copie.
+
+Un'anteprima contiene da 1 a 100 turni. Limite orario: 100 operazioni di scrittura e 600 turni in anteprima. Non è una quota del tuo account: serve a fermare un assistente che sbaglia e si ripete in un ciclo, e riparte da zero ogni volta che l'assistente avvia il programma.
+
+### Annullare
+
+- **Turni importati per errore:** si cancellano dall'app, uno alla volta, come spiegato nella [sezione 6](#6-aggiungi-un-turno): tocca il turno nel calendario e premi **Elimina**. Il programma non cancella turni.
+- **Una nota scritta per errore:** quando l'assistente cambia una nota riceve anche il testo precedente, quindi puoi chiedergli di ripristinarla.
+- **Un turno segnato svolto o non svolto per errore:** si corregge dall'app.
+
+### Smettere di usarlo
+
+1. Toglilo dall'assistente: in Claude Code lancia `claude mcp remove shiftbook`; in Claude Desktop cancella la parte `"shiftbook"` da `claude_desktop_config.json` e riavvialo.
+2. Cancella credenziali e programma: `rm -r ~/.config/shiftbook-mcp ~/.local/share/shiftbook-mcp`.
+3. Se pensi che qualcun altro abbia letto il file delle credenziali, cambia la password di ShiftBook con il reset della password dalla schermata di accesso.
+
+### Sicurezza: cosa sapere
+
+- **La password è sul disco, in chiaro.** Il file delle credenziali contiene la tua password di ShiftBook. Chi può leggerlo può entrare nel tuo account: tienilo fuori da cartelle condivise o sincronizzate e non mandarlo a nessuno. Il programma non parte se il file o la sua cartella hanno permessi troppo larghi.
+- **Il limite su ciò che scrive sta nel programma.** Il programma scrive solo turni, ma l'accesso che usa potrebbe fare di più: le regole del database conoscono solo il proprietario dell'account. Che non lo faccia lo garantiscono il suo codice e i test che lo controllano.
+- **Un assistente può essere ingannato dal testo che legge.** Note e nomi dei lavori possono arrivare da un calendario, da un'email o da un documento. Se nella stessa conversazione è stato letto un contenuto di cui non ti fidi, non approvare le scritture in automatico.
+- **I tuoi dati vanno all'assistente.** Quello che il programma legge, cioè lavori, turni e note, viene mostrato al modello dell'assistente che usi, alle sue condizioni.
+- **Nessun server in mezzo.** Il programma parla direttamente con Firebase. L'unica altra richiesta si fa una volta, durante `init`, per leggere la configurazione pubblica dell'app.
+
+Il resto è in [SECURITY](../SECURITY.it.md).
+
+### Quando qualcosa non funziona
+
+Ogni errore ha un codice, e i messaggi del programma sono in italiano.
+
+| Codice | Cosa significa | Cosa fare |
+|---|---|---|
+| `AUTH_FAILED` | ShiftBook non ti ha fatto entrare: email e password non corrispondono | Rilancia `node shiftbook-mcp.mjs init` con i dati giusti (rispondi `s` quando chiede di sostituire il file), poi chiudi e riapri l'assistente: il programma già in esecuzione non riprova per 5 minuti |
+| `PERMISSION_DENIED` | Le regole di sicurezza rifiutano l'operazione. La causa più comune è un'email non ancora verificata | Apri il link di verifica nell'email che ShiftBook ti ha mandato (controlla lo spam), oppure dall'app premi **Reinvia email**, poi chiudi e riapri l'assistente e riprova. |
+| `RATE_LIMITED` | Il limite orario (100 scritture, 600 turni in anteprima) è esaurito | Aspetta: il messaggio dice dopo quanti secondi la stessa richiesta passa. Riavviare l'assistente azzera il conteggio, ma prima guarda cosa stava facendo: il limite scatta proprio quando l'assistente si ripete |
+| `PREVIEW_STALE` | I dati sono cambiati dopo l'anteprima | Non è stato scritto niente. Chiedi all'assistente una nuova anteprima |
+| `PREVIEW_EXPIRED`, `PREVIEW_NOT_FOUND` | L'anteprima ha più di 15 minuti, è già stata applicata, oppure l'assistente è stato riavviato | Chiedi una nuova anteprima. Se i turni erano già stati aggiunti, guarda il calendario prima di ripetere |
+| `STATE_LOCKED` | Il turno è già confermato o segnato come non svolto | Correggilo dall'app |
+| `VALIDATION_ERROR` | Un valore della richiesta non è valido, per esempio un lavoro inesistente o archiviato, o un orario che non esiste per il cambio dell'ora | Leggi il dettaglio, correggi quel valore e richiedi |
+| `UNAVAILABLE` | Firebase non è raggiungibile, o l'operazione ha superato i 20 secondi | Controlla la connessione e ripeti. Se è successo durante la scrittura, ripeti la conferma sulla stessa anteprima: non si creano copie |
+| `CREDENTIALS_INSECURE` | Il file delle credenziali o la sua cartella sono troppo aperti, di un altro utente, oppure il file è un collegamento simbolico | `chmod 600 ~/.config/shiftbook-mcp/credentials.json` e `chmod 700 ~/.config/shiftbook-mcp`, poi riavvia l'assistente |
+| `CREDENTIALS_MISSING`, `CREDENTIALS_NOT_FOUND`, `CREDENTIALS_INVALID` | Il percorso non è impostato, il file non esiste o non è valido | Rilancia `init` e registra di nuovo il programma con il comando che stampa |
+| `INTERNAL` | Errore imprevisto | Riprova; se continua, scrivi a andreabonacci95@protonmail.com |
+
+L'errore di uno strumento non chiude il programma: la richiesta successiva riceve risposta. Gli errori `CREDENTIALS_*` sono diversi: il file si legge all'avvio, quindi correggilo e riavvia l'assistente.
+
+### Licenza
+
+ShiftBook MCP è rilasciato con licenza Apache 2.0, come il resto del progetto: vedi [LICENSE](../LICENSE).
 
 ---
 

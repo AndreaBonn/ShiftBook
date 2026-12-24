@@ -23,6 +23,7 @@ How to use [ShiftBook](https://shiftbook-by-bonn.web.app), from the first sign-i
 13. [Offline use and installing the app](#13-offline-use-and-installing-the-app)
 14. [Your data: export and account deletion](#14-your-data-export-and-account-deletion)
 15. [Troubleshooting](#15-troubleshooting)
+16. [ShiftBook and AI assistants (MCP)](#16-shiftbook-and-ai-assistants-mcp)
 
 ## 1. Before you start
 
@@ -247,6 +248,194 @@ Deletion removes the account and all its data, on the server and on the device, 
 | "For security, sign out, sign in again and retry" | Some actions, like deleting the account, need a recent sign-in |
 
 Questions about your data or the service: andreabonacci95@protonmail.com.
+
+## 16. ShiftBook and AI assistants (MCP)
+
+### What it is
+
+ShiftBook MCP is a small program that runs on your computer and lets an AI assistant that supports MCP (Claude Code, Claude Desktop and others) work with your jobs and shifts. MCP is the protocol an assistant uses to call external tools.
+
+There is no ShiftBook server in between. The program signs in to Firebase with your account and goes through the same security rules as the app. You download it, set it up once and register it in your assistant. It is optional: if you do not use it, you lose nothing of the app.
+
+### What it does and does not do
+
+It can:
+
+- list your jobs, the shifts in a date range and the summary of a month, calculated the way the app does;
+- import the shifts of a calendar: it checks them first (overlaps, shifts already in the account, warnings), shows you a preview and writes only after you confirm;
+- mark a past shift as done or not worked;
+- write or remove the note of a shift.
+
+It cannot delete shifts, change the times of an existing shift, or edit jobs, places, travel times and settings.
+
+Three things to know:
+
+- **It writes into your account.** Unlike a connector that only reads, this one adds shifts and changes shift status and notes.
+- **Imported shifts are saved as planned,** even when they are in the past. You confirm them afterwards, in the app or by asking the assistant.
+- **Shifts you already confirmed stay locked.** The assistant can mark as done or not worked only a planned shift whose end time has passed. For a shift already confirmed or marked not worked, you make the correction in the app. A note, instead, can be changed on a shift in any status.
+
+### Requirements
+
+- **Node.js 20 or later.** You download it from [nodejs.org](https://nodejs.org); `node --version` tells you which version is installed.
+- **Linux or macOS.** On Windows, use it inside WSL.
+- A ShiftBook account with email and password, with the email verified. Without verification the app and the program refuse to save anything. If you sign in to the app only with Google you have no ShiftBook password, and the program has no way to sign in.
+- An MCP-compatible assistant, for example Claude Code or Claude Desktop.
+
+### Install and verify
+
+The commands go in the Terminal. Download the files from the latest release and check that the program is the published one:
+
+```bash
+mkdir -p ~/.local/share/shiftbook-mcp && cd ~/.local/share/shiftbook-mcp
+curl -LO https://github.com/AndreaBonn/ShiftBook/releases/latest/download/shiftbook-mcp.mjs
+curl -LO https://github.com/AndreaBonn/ShiftBook/releases/latest/download/shiftbook-mcp.mjs.sha256
+```
+
+Then the check, with the line for your system:
+
+```bash
+shasum -a 256 -c shiftbook-mcp.mjs.sha256   # macOS
+```
+
+```bash
+sha256sum -c shiftbook-mcp.mjs.sha256       # Linux
+```
+
+The check must answer `OK`. If it does not, delete the file and download it again: do not use it. All the commands that follow run from this same folder: if you reopen the Terminal, first type `cd ~/.local/share/shiftbook-mcp`. `node shiftbook-mcp.mjs --version` shows the version and `--help` lists the commands. The third-party components it contains are listed in `THIRD_PARTY_LICENSES.txt`, attached to the same release.
+
+### Set up the credentials with `init`
+
+```bash
+node shiftbook-mcp.mjs init
+```
+
+The command reads the app's public configuration from the ShiftBook website, so it needs an internet connection. Then it:
+
+1. asks for your ShiftBook email and password and tries the sign-in;
+2. saves the credentials file in `~/.config/shiftbook-mcp/credentials.json`, readable only by you (permissions 600, folder 700);
+3. prints the command to register the program in Claude Code and the JSON block for Claude Desktop, with the real paths of your computer.
+
+If the credentials file already exists, for example because you changed your password, `init` first asks whether to replace it: answer `s` (the prompt is in Italian, `s` stands for yes), then close and reopen the assistant so it uses the new credentials. With any other answer, or if the sign-in fails, the old file stays as it was.
+
+### Connect it to Claude Code
+
+Copy the command that `init` printed. It has this shape:
+
+```bash
+claude mcp add shiftbook -e SHIFTBOOK_CREDENTIALS_PATH=<path of the credentials file> -- node <path of shiftbook-mcp.mjs>
+```
+
+The program must be registered with no other arguments. `claude mcp list` must show `shiftbook` as connected.
+
+### Connect it to Claude Desktop
+
+Claude Desktop reads MCP servers from the file `claude_desktop_config.json`, which you open with **Settings > Developer > Edit Config**. On disk it is at:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+If the file is empty or has no `"mcpServers"` entry, paste the whole block that `init` printed. If it already has `"mcpServers"`, copy only the `"shiftbook": { ... }` part and paste it inside the existing entry, separated from the other servers by a comma. The paths must be complete: inside the JSON the tilde `~` is not expanded. Shape of the block, on macOS:
+
+```json
+{
+  "mcpServers": {
+    "shiftbook": {
+      "command": "node",
+      "args": ["/Users/<your-name>/.local/share/shiftbook-mcp/shiftbook-mcp.mjs"],
+      "env": {
+        "SHIFTBOOK_CREDENTIALS_PATH": "/Users/<your-name>/.config/shiftbook-mcp/credentials.json"
+      }
+    }
+  }
+}
+```
+
+With another server already there, the result looks like this (the comma goes after the brace that closes the previous server):
+
+```json
+{
+  "mcpServers": {
+    "other-server": { "command": "..." },
+    "shiftbook": {
+      "command": "node",
+      "args": ["..."],
+      "env": { "SHIFTBOOK_CREDENTIALS_PATH": "..." }
+    }
+  }
+}
+```
+
+Save the file, quit Claude Desktop completely (on macOS Cmd+Q, closing the window is not enough) and reopen it. To check that it works, ask "Which jobs have I set up?": if it answers with your jobs, the connection is in place.
+
+### Ask for confirmation on the three actions that write
+
+Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `preview_shifts` (which computes a preview without saving it). Three write into your account: `apply_preview` (adds the shifts of a preview), `set_shift_status` (marks a shift done or not worked) and `set_shift_note` (writes or removes a note). Configure your assistant so that it asks your permission every time it uses these three, and do not put them on an automatic-approval list: when the assistant asks whether to allow a tool, allow these three once, never always. The program guarantees that it writes exactly the preview it produced; that you have seen that preview is up to the assistant's confirmation.
+
+### Examples of requests
+
+- "Add these shifts for January to my calendar" (with a photo or a PDF of the work schedule attached)
+- "How many shifts do I have in March?"
+- "Which jobs do I have set up?"
+- "Show me my shifts from 1 to 15 February."
+- "Summarise February: hours and pay for each job."
+- "Mark last Tuesday's evening shift as done."
+- "Add the note 'ask for the keys' to Saturday's shift."
+
+### How adding shifts works
+
+1. The assistant reads the calendar you give it and asks the program for a preview. Nothing is written yet.
+2. It shows you the preview: the shifts it would add, the ones skipped because they are already in your account (same job, same start and end), overlaps and shifts too close to travel between places, and the shifts that are in the past.
+3. You read it, ask for corrections if needed, then confirm. Only then are the shifts written, all together.
+
+Overlaps and travel conflicts are reported and do not block the writing, exactly as in the app. A preview is valid for 15 minutes and only in the session that produced it. If your data changed in the meantime, for instance because you edited a shift from your phone, the program refuses to write and the assistant asks for a new preview. If the connection drops while writing, repeating the confirmation on the same preview does not create copies.
+
+A preview holds from 1 to 100 shifts. Hourly limit: 100 write operations and 600 previewed shifts. It is not a quota of your account: it stops an assistant that goes wrong and repeats itself in a loop, and it starts again from zero each time the assistant starts the program.
+
+### Undo
+
+- **Shifts imported by mistake:** delete them from the app, one at a time, as explained in [section 6](#6-add-a-shift): tap the shift in the calendar and press **Delete**. The program does not delete shifts.
+- **A note written by mistake:** when the assistant changes a note it also gets the previous text back, so you can ask it to restore it.
+- **A shift marked done or not worked by mistake:** correct it in the app.
+
+### Stop using it
+
+1. Remove it from the assistant: in Claude Code run `claude mcp remove shiftbook`; in Claude Desktop delete the `"shiftbook"` part from `claude_desktop_config.json` and restart it.
+2. Delete the credentials and the program: `rm -r ~/.config/shiftbook-mcp ~/.local/share/shiftbook-mcp`.
+3. If you think someone else read the credentials file, change your ShiftBook password with the password reset on the sign-in screen.
+
+### Security: what to know
+
+- **The password is on disk, in plain text.** The credentials file holds your ShiftBook password. Whoever can read it can sign in to your account, so keep it out of shared or synchronised folders and do not send it to anyone. The program refuses to start if the file or its folder has permissions that are too open.
+- **The limit on what it writes lives in the program.** The program writes only shifts, but the access it uses could also do more: the database rules only know the account owner. That it does not is guaranteed by its code and by the tests that check it.
+- **An assistant can be tricked by the text it reads.** Notes and job names can come from a calendar, an email or a document. If the same conversation has read content you do not trust, do not approve writes automatically.
+- **Your data goes to the assistant.** What the program reads, such as jobs, shifts and notes, is shown to the model of the assistant you use, under its terms.
+- **No server in between.** The program talks directly to Firebase. The only other request is made once, during `init`, to read the app's public configuration.
+
+More in [SECURITY](../SECURITY.md).
+
+### When something does not work
+
+Every error has a code, and the program's messages are in Italian.
+
+| Code | What it means | What to do |
+|---|---|---|
+| `AUTH_FAILED` | ShiftBook did not let you in: email and password do not match | Run `node shiftbook-mcp.mjs init` again with the right details (answer `s` when it asks to replace the file), then close and reopen the assistant: the program already running does not try again for 5 minutes |
+| `PERMISSION_DENIED` | The security rules refuse the operation. The most common cause is an email not verified yet | Open the verification link in the email ShiftBook sent you (check spam), or from the app press **Resend email**, then close and reopen the assistant and try again. |
+| `RATE_LIMITED` | The hourly limit (100 writes, 600 previewed shifts) is used up | Wait: the message says after how many seconds the same request will go through. Restarting the assistant resets the count, but first look at what it was doing: the limit fires exactly when the assistant repeats itself |
+| `PREVIEW_STALE` | The data changed after the preview | Nothing was written. Ask the assistant for a new preview |
+| `PREVIEW_EXPIRED`, `PREVIEW_NOT_FOUND` | The preview is older than 15 minutes, was already applied, or the assistant was restarted | Ask for a new preview. If the shifts were already added, check the calendar before repeating |
+| `STATE_LOCKED` | The shift is already confirmed or marked not worked | Correct it in the app |
+| `VALIDATION_ERROR` | A value in the request is not valid, for example a job that does not exist or is archived, or a time that does not exist because of the clock change | Read the detail, fix that value and ask again |
+| `UNAVAILABLE` | Firebase is not reachable, or the operation took more than 20 seconds | Check the connection and repeat. If it happened while writing, repeat the confirmation on the same preview: no copies are created |
+| `CREDENTIALS_INSECURE` | The credentials file or its folder is too open, belongs to another user, or the file is a symbolic link | `chmod 600 ~/.config/shiftbook-mcp/credentials.json` and `chmod 700 ~/.config/shiftbook-mcp`, then restart the assistant |
+| `CREDENTIALS_MISSING`, `CREDENTIALS_NOT_FOUND`, `CREDENTIALS_INVALID` | The path is not set, the file does not exist, or it is not valid | Run `init` again and register the program again with the command it prints |
+| `INTERNAL` | Unexpected error | Try again; if it persists, write to andreabonacci95@protonmail.com |
+
+A tool error does not close the program: the next request gets an answer. The `CREDENTIALS_*` errors are different: the file is read at startup, so fix it and restart the assistant.
+
+### License
+
+ShiftBook MCP is released under the Apache License 2.0, like the rest of the project: see [LICENSE](../LICENSE).
 
 ---
 

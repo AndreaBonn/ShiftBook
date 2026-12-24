@@ -67,6 +67,16 @@ Add a shift on the phone with no signal: it is saved on the device and synced as
 
 The [user guide](./docs/user-guide.md) explains every screen step by step.
 
+## Use it with an AI assistant (MCP)
+
+Optional, for people who already use an AI assistant such as Claude Code or Claude Desktop. A small program on your computer lets the assistant read your jobs and shifts, answer questions like "how many shifts do I have in March?" and add the shifts of a calendar you give it. Before writing anything it shows you a preview (what it would add, what is already there, overlaps) and waits for your confirmation.
+
+It needs Node.js 20 or later, Linux or macOS (on Windows, inside WSL) and a ShiftBook account with email and password, with the email verified.
+
+Unlike a connector that only reads, this one writes into your account: it adds shifts, marks past shifts as done or not worked, and writes shift notes. It never deletes shifts and never changes jobs or settings. Keep the assistant's confirmation on for those actions. The setup stores your password in a file on your computer, so anyone who can read that file can sign in to your account. There is no server in between: the program talks directly to Firebase, under the same security rules as the app. A safety limit of 100 writes and 600 previewed shifts per hour stops an assistant that loops.
+
+Installation, setup and examples are in the [user guide, chapter 16](./docs/user-guide.md#16-shiftbook-and-ai-assistants-mcp).
+
 ## Your data
 
 Your shifts and earnings are visible to you only: there is no admin panel and no analytics or advertising. Data is stored on Google Firebase in the European region. From the profile you can download all your data as a JSON file or delete your account and everything in it. Details in [SECURITY.md](./SECURITY.md).
