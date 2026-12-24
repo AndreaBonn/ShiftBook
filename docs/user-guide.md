@@ -81,6 +81,8 @@ Until you have a job and a shift, the **Start here** box on the first page guide
      - **Hourly**: the rate is for one hour and each minute of the shift is paid in proportion;
      - **Per service**: the pay is the rate times the number of services you enter in the shift (the **Services** field). The length does not matter;
      - **Fixed per shift**: the same amount whatever the length;
+
+     Paid per piece of work rather than by time (a translation, a delivery, a visit)? Use **Per service** if one shift can hold several pieces, or **Fixed per shift** if each shift is one piece. A shift always has a start and an end: give it the time you actually spent, which also keeps the conflict warnings meaningful;
      - **Employee (salary)**: for an employee contract, see [The employee model](#the-employee-model);
    - **Rate**, for example 25.50;
    - **Currency**: euro or Polish zloty;
@@ -148,7 +150,7 @@ In the form:
 1. **Job**: pick the job. If you have none yet, the form offers to create one.
 2. **Start** and **End**. A night shift can end the next day: the form shows **Ends the next day**. A shift lasts at most 24 hours and counts on the day and in the month in which it starts: a shift that crosses midnight, even at the end of the month, goes entirely in the month it starts, in the summary and in the CSV.
 3. **Services**: only for jobs paid per service, the number of services done, a whole number from 0 to 1000. The pay is the rate times this number; the length does not matter.
-4. **Holiday**: shown only if the job has a Holiday rate ([Night, weekend and holiday rates](#night-weekend-and-holiday-rates)). **Automatic (yes)** or **Automatic (no)** follows the calendar of the holiday country; **Always a holiday** and **Never a holiday** force the choice. A manual choice applies to the day the shift starts: after midnight the calendar decides.
+4. **Holiday**: shown only if the job has a Holiday rate ([Night, weekend and holiday rates](#night-weekend-and-holiday-rates)). Leave **Automatic**: it follows the calendar of the holiday country, and the brackets say what that calendar decided for this day (**Automatic (yes)** = it is a holiday). Choose **Always a holiday** or **Never a holiday** only to override it. The choice covers the day the shift starts: for a shift that runs past midnight, the hours after midnight follow the calendar of the next day. Example: a bar shift from 20:00 on 31 December to 03:00 on 1 January gets the holiday rate from midnight on, because 1 January is a holiday.
 5. **Overtime**: only for employee jobs. Ticked, the shift is paid separately ([The employee model](#the-employee-model)).
 6. **Status**: shown when you edit a shift, and for a new shift that is already over (a new shift in the future is always planned). **Done** counts in the summary; **Not worked** stays visible but does not count anywhere.
 7. **Note**: free text, up to 500 characters. Do not enter patient data or other health data.
@@ -171,7 +173,7 @@ On the day page the shift asks **Confirm?**:
 - **No**: the shift becomes **Not worked**. It stays visible, struck through, and does not count;
 - different times? Tap the shift (or press the pencil next to it), correct start and end, and save it as **Done**.
 
-If the job of the shift has been deleted, only **Not worked** is offered. When you confirm, the pay conditions of that moment stay fixed on the shift.
+In the app a job is never deleted, only archived. If the job of a shift no longer exists for another reason, only **Not worked** is offered. When you confirm, the pay conditions of that moment stay fixed on the shift.
 
 The summary lists the shifts still to confirm, under **To confirm (n)**, so none get lost at the end of the month.
 
@@ -232,7 +234,7 @@ The net is an estimate: under the Italian flat-rate regime, for example, taxes a
 
 From the **Summary** of the month:
 
-- **Download CSV**: one row per shift with date, job, start, end, hours, services, gross, estimated net, currency, place, status, note and type (the **Type** column says whether the row is a shift, overtime or a salary, the latter for employee jobs). By default the file uses the Italian spreadsheet format (semicolon and decimal comma). If it goes to software set to English, open **CSV file options** and tick **International format (comma and dot)** first.
+- **Download CSV**: one row per shift with date, job, start, end, hours, services, gross, estimated net, currency, place, status, note and type (the **Type** column says whether the row is a shift, overtime or a salary, the latter for employee jobs). By default the file uses semicolons and a decimal comma, the format Excel expects when it is set to Italian or Polish. If it goes to software set to English, open **CSV file options** and tick **International format (comma and dot)** first.
 - **PDF / Print**: opens a printable page of the month. Choose **All jobs** or a single job, press **Print** and select "Save as PDF" in the print window to get a file to attach to an invoice.
 
 ![Printable month](./assets/en/print-desktop.png)
@@ -376,7 +378,19 @@ The command reads the app's public configuration from the ShiftBook website, so 
 
 1. asks for your ShiftBook email and password and tries the sign-in;
 2. saves the credentials file in `~/.config/shiftbook-mcp/credentials.json`, readable only by you (permissions 600, folder 700);
-3. prints the command to register the program in Claude Code and the JSON block for Claude Desktop, with the real paths of your computer.
+3. prints the command to register the program in Claude Code and the JSON block for Claude Desktop, with the real paths of your computer. If you lose this output, you do not need to run `init` again: the two paths are the folder of the program (`~/.local/share/shiftbook-mcp/shiftbook-mcp.mjs`) and the credentials file (`~/.config/shiftbook-mcp/credentials.json`), and the block below shows where they go.
+
+`init` speaks Italian. What it shows, in order:
+
+| On screen | Meaning |
+|---|---|
+| `Configurazione di Shiftbook MCP: le credenziali vanno in <path>` | Setting up; the credentials will be saved at that path |
+| `Esiste già <path>. Lo sostituisco? [s/N]` | The file already exists: replace it? `s` = yes, Enter = no |
+| `Email di Shiftbook:` | Type your ShiftBook email |
+| `Password:` | Type your password (nothing appears while you type) |
+| `Credenziali salvate in <path> ...` | Done: the file is saved, readable only by you |
+| `Per collegare Shiftbook a Claude Code:` / `Per Claude Desktop aggiungi questo blocco...` | The command for Claude Code, then the block for Claude Desktop |
+| `... : nessun file scritto.` | It stopped and saved nothing; the words before the colon say why (see the table in [When something does not work](#when-something-does-not-work)) |
 
 If the credentials file already exists, for example because you changed your password, `init` first asks whether to replace it: answer `s` (the prompt is in Italian, `s` stands for yes), then close and reopen the assistant so it uses the new credentials. With any other answer, or if the sign-in fails, the old file stays as it was.
 
@@ -432,7 +446,7 @@ Save the file, quit Claude Desktop completely (on macOS Cmd+Q, closing the windo
 
 ### Ask for confirmation on the three actions that write
 
-Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `preview_shifts` (which computes a preview without saving it). Three write into your account: `apply_preview` (adds the shifts of a preview), `set_shift_status` (marks a shift done or not worked) and `set_shift_note` (writes or removes a note). Configure your assistant so that it asks your permission every time it uses these three, and do not put them on an automatic-approval list: Claude Code and Claude Desktop ask for permission when the assistant uses a tool: for these three pick the option that allows it once, never the one that always allows it. In Claude Code, do not add them to the `permissions.allow` list of the settings either. The program guarantees that it writes exactly the preview it produced; that you have seen that preview is up to the assistant's confirmation.
+Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `preview_shifts` (which computes a preview without saving it). Three write into your account: `apply_preview` (adds the shifts of a preview), `set_shift_status` (marks a shift done or not worked) and `set_shift_note` (writes or removes a note). Configure your assistant so that it asks your permission every time it uses these three, and do not put them on an automatic-approval list. Claude Code and Claude Desktop ask for permission when the assistant uses a tool. For these three, pick the option that allows it once, never the one that always allows it. In Claude Code, do not add them to the `permissions.allow` list of the settings either. The program guarantees that it writes exactly the preview it produced; that you have seen that preview is up to the assistant's confirmation.
 
 ### Examples of requests
 
@@ -478,7 +492,21 @@ More in [SECURITY](../SECURITY.md).
 
 ### When something does not work
 
-Every error has a code, and the program's messages are in Italian.
+Every error has a code; the program's messages are in Italian, so look for the code or for the Italian words in the table below.
+
+Messages from `init` (they end with `nessun file scritto`, nothing was saved):
+
+| Italian message | Meaning and fix |
+|---|---|
+| `impossibile raggiungere Shiftbook` | No connection: check the internet and retry |
+| `il sito di Shiftbook non ha risposto correttamente` | The site had a problem: retry later |
+| `accesso rifiutato: email o password non validi, oppure troppi tentativi` | Wrong email or password, or too many attempts: check them, or wait a few minutes |
+| `email e password non possono essere vuote` | You left one empty |
+| `annullato` | You stopped it (or the Terminal was not interactive) |
+| `file esistente non sovrascritto` | You answered no to replacing the file |
+| `Credenziali Shiftbook: ...` | A problem with the credentials file or its folder; `chmod 600` fixes the permissions case |
+
+Codes the assistant may report while you use it:
 
 | Code | What it means | What to do |
 |---|---|---|

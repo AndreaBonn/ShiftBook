@@ -81,6 +81,8 @@ Finché non hai un lavoro e un turno, il riquadro **Inizia da qui** nella prima 
      - **A ore**: la tariffa è quella di un'ora e ogni minuto del turno è pagato in proporzione;
      - **A prestazione**: la paga è la tariffa per il numero di prestazioni che indichi nel turno (campo **Prestazioni**). La durata non conta;
      - **Turno fisso**: lo stesso importo qualunque sia la durata;
+
+     Sei pagato a lavoro e non a tempo (una traduzione, una consegna, una visita)? Usa **A prestazione** se in un turno ci stanno più lavori, **Turno fisso** se ogni turno è un lavoro. Un turno ha sempre un inizio e una fine: indica il tempo che ci hai messo davvero, così anche gli avvisi di conflitto restano utili;
      - **Da dipendente (stipendio)**: per chi ha un contratto da dipendente, vedi [Il modello da dipendente](#il-modello-da-dipendente);
    - **Tariffa**, per esempio 25,50;
    - **Valuta**: euro o zloty polacchi;
@@ -148,7 +150,7 @@ Nel modulo:
 1. **Lavoro**: scegli il lavoro. Se non ne hai ancora, il modulo ti propone di crearne uno.
 2. **Inizio** e **Fine**. Un turno di notte può finire il giorno dopo: il modulo mostra **Termina il giorno dopo**. Un turno dura al massimo 24 ore e conta nel giorno e nel mese in cui inizia: un turno a cavallo di mezzanotte, anche a fine mese, va tutto nel mese d'inizio, sia nel riepilogo sia nel CSV.
 3. **Prestazioni**: solo per i lavori pagati a prestazione, il numero di prestazioni svolte, un numero intero da 0 a 1000. La paga è la tariffa per questo numero; la durata non conta.
-4. **Festivo**: compare solo se il lavoro ha una tariffa Festivi ([Tariffe di notte, weekend e festivi](#tariffe-di-notte-weekend-e-festivi)). **Automatico (sì)** o **Automatico (no)** segue il calendario del paese dei festivi; **Sempre festivo** e **Mai festivo** forzano la scelta. La scelta manuale vale per il giorno d'inizio: dopo mezzanotte decide il calendario.
+4. **Festivo**: compare solo se il lavoro ha una tariffa Festivi ([Tariffe di notte, weekend e festivi](#tariffe-di-notte-weekend-e-festivi)). Lascia **Automatico**: segue il calendario del paese dei festivi, e tra parentesi vedi cosa ha deciso per quel giorno (**Automatico (sì)** = è festivo). Scegli **Sempre festivo** o **Mai festivo** solo per correggerlo. La scelta vale per il giorno in cui il turno inizia: in un turno che supera la mezzanotte, le ore dopo mezzanotte seguono il calendario del giorno dopo. Esempio: un turno al bar dalle 20:00 del 31 dicembre alle 03:00 del 1° gennaio ha la tariffa festiva da mezzanotte, perché il 1° gennaio è festivo.
 5. **Straordinario**: solo per i lavori da dipendente. Spuntata, il turno è pagato a parte ([Il modello da dipendente](#il-modello-da-dipendente)).
 6. **Stato**: compare quando modifichi un turno, e per un turno nuovo già finito (un turno nuovo nel futuro è sempre pianificato). **Svolto** conta nel riepilogo; **Non svolto** resta visibile ma non conta da nessuna parte.
 7. **Nota**: testo libero, fino a 500 caratteri. Non inserire dati di pazienti o altri dati sanitari.
@@ -171,7 +173,7 @@ Nella pagina del giorno il turno chiede **Confermi?**:
 - **No**: il turno diventa **Non svolto**. Resta visibile, barrato, e non conta;
 - orari diversi? Tocca il turno (o premi la matita accanto al turno), correggi inizio e fine e salvalo come **Svolto**.
 
-Se il lavoro del turno è stato eliminato, c'è solo **Non svolto**. Confermando, le condizioni di paga di quel momento restano fissate sul turno.
+Nell'app un lavoro non si cancella mai, si archivia. Se il lavoro di un turno non esiste più per un altro motivo, c'è solo **Non svolto**. Confermando, le condizioni di paga di quel momento restano fissate sul turno.
 
 Il riepilogo elenca i turni ancora da confermare, in **Da confermare (n)**, così a fine mese non se ne perde nessuno.
 
@@ -232,7 +234,7 @@ Il netto è una stima: nel regime forfettario, per esempio, le imposte si calcol
 
 Dal **Riepilogo** del mese:
 
-- **Scarica CSV**: una riga per turno con data, lavoro, inizio, fine, ore, prestazioni, lordo, netto stimato, valuta, luogo, stato, nota e tipo (la colonna **Tipo** dice se la riga è un turno, uno straordinario o uno stipendio, quest'ultimo per i lavori da dipendente). Di default il file usa il formato dei fogli di calcolo in italiano (punto e virgola e virgola decimale). Se va a un programma impostato in inglese, apri prima **Opzioni del file CSV** e spunta **Formato internazionale (virgola e punto)**.
+- **Scarica CSV**: una riga per turno con data, lavoro, inizio, fine, ore, prestazioni, lordo, netto stimato, valuta, luogo, stato, nota e tipo (la colonna **Tipo** dice se la riga è un turno, uno straordinario o uno stipendio, quest'ultimo per i lavori da dipendente). Di default il file usa il punto e virgola e la virgola decimale, il formato che Excel si aspetta quando è impostato in italiano o in polacco. Se va a un programma impostato in inglese, apri prima **Opzioni del file CSV** e spunta **Formato internazionale (virgola e punto)**.
 - **PDF / Stampa**: apre una pagina stampabile del mese. Scegli **Tutti i lavori** o un lavoro solo, premi **Stampa** e seleziona "Salva come PDF" nella finestra di stampa per avere un file da allegare alla fattura.
 
 ![Mese stampabile](./assets/it/print-desktop.png)
@@ -376,7 +378,7 @@ Il comando legge dal sito di ShiftBook la configurazione pubblica dell'app, quin
 
 1. chiede email e password di ShiftBook e prova l'accesso;
 2. salva il file delle credenziali in `~/.config/shiftbook-mcp/credentials.json`, leggibile solo da te (permessi 600, cartella 700);
-3. stampa il comando per registrare il programma in Claude Code e il blocco JSON per Claude Desktop, con i percorsi reali del tuo computer.
+3. stampa il comando per registrare il programma in Claude Code e il blocco JSON per Claude Desktop, con i percorsi reali del tuo computer. Se perdi questo testo non serve rilanciare `init`: i due percorsi sono quello del programma (`~/.local/share/shiftbook-mcp/shiftbook-mcp.mjs`) e quello del file delle credenziali (`~/.config/shiftbook-mcp/credentials.json`), e il blocco qui sotto mostra dove vanno.
 
 Se il file delle credenziali esiste già, per esempio perché hai cambiato password, `init` chiede prima se sostituirlo: rispondi `s`, poi chiudi e riapri l'assistente perché usi le credenziali nuove. Con qualsiasi altra risposta, o se l'accesso non riesce, il file vecchio resta com'era.
 
@@ -432,7 +434,7 @@ Salva il file, chiudi Claude Desktop del tutto (su macOS Cmd+Q, non basta chiude
 
 ### Fai chiedere conferma sulle tre azioni che scrivono
 
-Quattro degli strumenti leggono soltanto: `list_jobs`, `list_shifts`, `month_summary` e `preview_shifts` (che calcola un'anteprima senza salvarla). Tre scrivono nel tuo account: `apply_preview` (aggiunge i turni di un'anteprima), `set_shift_status` (segna un turno come svolto o non svolto) e `set_shift_note` (scrive o toglie una nota). Configura l'assistente perché ti chieda il permesso ogni volta che usa questi tre, e non metterli in un elenco di approvazione automatica: Claude Code e Claude Desktop chiedono il permesso quando l'assistente usa uno strumento: per questi tre scegli l'opzione che consente una volta sola, mai quella che consente sempre. In Claude Code non aggiungerli nemmeno all'elenco `permissions.allow` delle impostazioni. Il programma garantisce di scrivere esattamente l'anteprima che ha prodotto; che tu l'abbia vista lo garantisce la conferma dell'assistente.
+Quattro degli strumenti leggono soltanto: `list_jobs`, `list_shifts`, `month_summary` e `preview_shifts` (che calcola un'anteprima senza salvarla). Tre scrivono nel tuo account: `apply_preview` (aggiunge i turni di un'anteprima), `set_shift_status` (segna un turno come svolto o non svolto) e `set_shift_note` (scrive o toglie una nota). Configura l'assistente perché ti chieda il permesso ogni volta che usa questi tre, e non metterli in un elenco di approvazione automatica. Claude Code e Claude Desktop chiedono il permesso quando l'assistente usa uno strumento. Per questi tre scegli l'opzione che consente una volta sola, mai quella che consente sempre. In Claude Code non aggiungerli nemmeno all'elenco `permissions.allow` delle impostazioni. Il programma garantisce di scrivere esattamente l'anteprima che ha prodotto; che tu l'abbia vista lo garantisce la conferma dell'assistente.
 
 ### Esempi di richieste
 

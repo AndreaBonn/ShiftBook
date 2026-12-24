@@ -39,7 +39,7 @@ ShiftBook checks every shift against the others. It tells you when two shifts ov
 
 ### Close the month in a minute
 
-Once its end time has passed, a shift asks for a one-tap confirmation: **Yes** (done) or **No** (not worked). If the times were different, you tap the shift to correct it. The summary then shows, for each job and in total, the hours worked, the hours still to do, the gross pay and an estimated net based on the tax rate you set for each job. A shift that has ended but is not yet confirmed stays in "To confirm" and is not in the gross.
+Once its end time has passed, a shift asks for a one-tap confirmation: **Yes** (done) or **No** (not worked). If the times were different, you tap the shift to correct it. The summary then shows, for each job and in total, the hours worked, the hours still to do, the gross pay and an estimated net based on the tax rate you set for each job. The gross is a forecast for the month: it counts the shifts done and those still planned. A shift that has ended but is not yet confirmed stays in "To confirm" and is not in the gross; once the month is over and confirmed, the gross is what you earned.
 
 ![Monthly summary with hours, gross and estimated net per job](./docs/assets/en/summary-desktop.png)
 

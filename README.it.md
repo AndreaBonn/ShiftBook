@@ -39,7 +39,7 @@ ShiftBook confronta ogni turno con gli altri. Ti avvisa quando due turni si sovr
 
 ### Chiudere il mese in un minuto
 
-Passata l'ora di fine, il turno chiede una conferma con un tocco: **Sì** (svolto) o **No** (non svolto). Se gli orari erano diversi, tocchi il turno per correggerlo. Il riepilogo mostra poi, per ogni lavoro e in totale, le ore svolte, quelle ancora da fare, il lordo e un netto stimato in base all'aliquota che imposti per ogni lavoro. Un turno finito ma non ancora confermato resta in «Da confermare» e non entra nel lordo.
+Passata l'ora di fine, il turno chiede una conferma con un tocco: **Sì** (svolto) o **No** (non svolto). Se gli orari erano diversi, tocchi il turno per correggerlo. Il riepilogo mostra poi, per ogni lavoro e in totale, le ore svolte, quelle ancora da fare, il lordo e un netto stimato in base all'aliquota che imposti per ogni lavoro. Il lordo è una previsione del mese: conta i turni svolti e quelli ancora pianificati. Un turno finito ma non ancora confermato resta in «Da confermare» e non entra nel lordo; a mese chiuso e confermato, il lordo è quanto hai guadagnato.
 
 ![Riepilogo mensile con ore, lordo e netto stimato per lavoro](./docs/assets/it/summary-desktop.png)
 
