@@ -82,6 +82,16 @@ La [guida utente](./docs/user-guide.it.md) spiega ogni schermata passo per passo
 
 I tuoi turni e i tuoi guadagni li vedi solo tu: non c'è un pannello di amministrazione e non ci sono analytics né pubblicità. I dati stanno su Google Firebase, nella region europea. Dal profilo puoi scaricare tutti i tuoi dati in un file JSON o cancellare l'account con tutto quello che contiene. I dettagli sono in [SECURITY.it.md](./SECURITY.it.md).
 
+## Caso di studio: ShiftBook e un assistente AI
+
+Per uso personale, l'autore ha collegato ShiftBook al proprio assistente AI con un piccolo server MCP (il protocollo con cui un assistente chiama strumenti esterni). L'assistente legge un orario di lavoro da una foto o da un PDF e inserisce i turni nel calendario. Non è uno strumento distribuito né supportato: qui si racconta come è fatto, non come installarlo.
+
+- **Prima l'anteprima, poi la conferma.** L'assistente chiede un'anteprima: turni da aggiungere, duplicati già presenti, sovrapposizioni e conflitti di spostamento. Niente viene scritto finché la persona non conferma. Se nel frattempo i dati sono cambiati, il server rifiuta di scrivere e serve una nuova anteprima.
+- **Un solo punto che scrive.** Tutte le scritture passano da un unico modulo, e un test della suite fallisce se un'altra parte del codice prova a scrivere. Il server aggiunge turni, segna come svolti o non svolti quelli passati e scrive note; non cancella e non modifica lavori né impostazioni.
+- **Le stesse regole dell'app.** Il server entra con l'account della persona e passa dalle stesse regole di sicurezza del database, senza server intermedi. La password sta in un file locale leggibile solo dal proprietario.
+- **Un tetto alle scritture.** Al massimo 100 scritture e 600 turni in anteprima all'ora: un assistente che sbaglia e si ripete in un ciclo si ferma lì.
+- **Il testo letto è un dato.** Note e nomi dei lavori possono venire da documenti di terzi: il server li ripulisce e li segnala all'assistente come contenuto non fidato.
+
 ## Lingue
 
 Italiano, inglese e polacco, con tema chiaro e scuro. La lingua si sceglie nella schermata di accesso o nel Profilo: dopo l'accesso vale quella salvata nel tuo account.

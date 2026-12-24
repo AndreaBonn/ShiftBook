@@ -82,6 +82,16 @@ The [user guide](./docs/user-guide.md) explains every screen step by step.
 
 Your shifts and earnings are visible to you only: there is no admin panel and no analytics or advertising. Data is stored on Google Firebase in the European region. From the profile you can download all your data as a JSON file or delete your account and everything in it. Details in [SECURITY.md](./SECURITY.md).
 
+## Case study: ShiftBook and an AI assistant
+
+For personal use, the author connected ShiftBook to a personal AI assistant through a small MCP server (the protocol an assistant uses to call external tools). The assistant reads a work schedule from a photo or a PDF and adds the shifts to the calendar. It is not a distributed or supported tool: this describes how it is built, not how to install it.
+
+- **Preview first, then confirmation.** The assistant asks for a preview: shifts to add, duplicates already there, overlaps and travel conflicts. Nothing is written until the person confirms. If the data changed in the meantime, the server refuses to write and a new preview is needed.
+- **One place that writes.** Every write goes through a single module, and a test in the suite fails if any other part of the code tries to write. The server adds shifts, marks past ones as done or not worked and writes notes; it never deletes and never changes jobs or settings.
+- **The same rules as the app.** The server signs in with the person's own account and goes through the same database security rules, with no server in between. The password sits in a local file readable only by its owner.
+- **A cap on writes.** At most 100 writes and 600 previewed shifts per hour, so an assistant that goes wrong and repeats itself in a loop stops there.
+- **Text it reads is data.** Notes and job names may come from third-party documents: the server cleans them and flags them to the assistant as untrusted content.
+
 ## Languages
 
 English, Italian and Polish, with a light and a dark theme. You choose the language on the sign-in screen or in the Profile: after you sign in, the one saved in your account applies.
