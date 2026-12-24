@@ -44,7 +44,7 @@ Known gaps:
 
 ## Access from AI assistants (optional)
 
-ShiftBook MCP is a separate program, published as a file with each release, that runs on the computer of whoever installs it and lets an AI assistant read and change that person's shifts. It does not add a server: the program talks directly to Firebase with the person's own email and password, under the same security rules as the app. Usage is in the [user guide](./docs/user-guide.md#16-shiftbook-and-ai-assistants-mcp).
+ShiftBook MCP is a separate program, published as a file with each release, that runs on the computer of whoever installs it and lets an AI assistant read and change that person's shifts. It does not add a server: the program talks directly to Firebase with the person's own email and password, under the same security rules as the app. Usage is in the [user guide](./docs/user-guide.md#17-shiftbook-and-ai-assistants-mcp).
 
 - **A local credentials file.** The setup saves the email and password in `~/.config/shiftbook-mcp/credentials.json`, readable only by the user (permissions 600, folder 700). The password is in plain text: whoever can read the file can sign in to the account. The program refuses to start if the file is a symbolic link, belongs to another user or has looser permissions.
 - **Limited writes.** The program writes only shifts: it adds new ones, marks a planned shift as done or not worked, and writes or removes a note. It never deletes, never changes the times of an existing shift and never touches jobs, places, travel times or settings. The limit lives in the program's code and in tests that check it, not in the database: the credential it uses would also be allowed to do more, because the database rules only know the account owner.

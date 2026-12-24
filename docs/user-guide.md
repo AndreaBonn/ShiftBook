@@ -22,8 +22,9 @@ How to use [ShiftBook](https://shiftbook-by-bonn.web.app), from the first sign-i
 12. [Profile and settings](#12-profile-and-settings)
 13. [Offline use and installing the app](#13-offline-use-and-installing-the-app)
 14. [Your data: export and account deletion](#14-your-data-export-and-account-deletion)
-15. [Troubleshooting](#15-troubleshooting)
-16. [ShiftBook and AI assistants (MCP)](#16-shiftbook-and-ai-assistants-mcp)
+15. [What ShiftBook does not do](#15-what-shiftbook-does-not-do)
+16. [Troubleshooting](#16-troubleshooting)
+17. [ShiftBook and AI assistants (MCP)](#17-shiftbook-and-ai-assistants-mcp)
 
 ## 1. Before you start
 
@@ -31,19 +32,21 @@ ShiftBook works with three ideas:
 
 - a **job** is where you work and how you are paid: name, colour, place, rate;
 - a **shift** is a block of time worked for one job: start, end, status;
-- a **place** is where a job takes place. Between two places there is a **travel time**, used to warn you when two shifts are too close.
+- a **place** is where a job takes place. Between two places there is a **travel time**, used to warn you when two consecutive shifts are too close. **Home** is a place like any other: it is created when, in a job, you fill in **Time from home (min)**.
 
 You create each job once, then pick it every time you add a shift. Hours and pay are calculated from the shifts.
+
+A shift starts as **planned**. Once its end time has passed you confirm it as **Done** or **Not worked** ([section 7](#7-confirm-past-shifts)). The **gross** is the pay before taxes and contributions: in the summary it includes the shifts done and the planned shifts that have not ended yet ([section 10](#10-the-monthly-summary)).
 
 ## 2. Create your account and sign in
 
 <img src="./assets/en/sign-in-phone.png" alt="Sign-in screen" width="280">
 
-1. Open [shiftbook-by-bonn.web.app](https://shiftbook-by-bonn.web.app). At the top you can choose the language and switch between light and dark theme.
+1. Open [shiftbook-by-bonn.web.app](https://shiftbook-by-bonn.web.app). At the top you can choose the language and switch between light and dark theme. The language you choose here applies to that device; after you sign in, the one saved in your account wins (see [section 12](#12-profile-and-settings)).
 2. Choose how to sign in:
-   - **Continue with Google**: no password to remember, the account is ready at once.
+   - **Continue with Google**: no password to remember, the account is ready at once. The app does not let you add a password later to an account created with Google.
    - **Email and password**: open the **Create an account** tab, enter your email and a password of at least 6 characters, then press **Sign up**.
-3. With email and password, ShiftBook sends you a verification link. Open it, go back to the app and press **I have verified**. Did not get it? Check the spam folder or press **Resend email**.
+3. With email and password, ShiftBook sends you a verification link. Open it, go back to the app and press **I have verified**. Did not get it? Check the spam folder or press **Resend email**. Until you verify the email, ShiftBook saves no jobs or shifts.
 4. Forgot your password? On the **Sign in** tab press **Forgot your password?**, enter your email and press **Send the link**.
 
 On your first sign-in a short tutorial in 5 steps shows the main ideas. You can skip it and see it again later from the Profile (**Review the tutorial**).
@@ -72,15 +75,48 @@ Until you have a job and a shift, the **Start here** box on the first page guide
    - **Name**, for example "Rossi Clinic";
    - **Colour**, from a palette of 8 colours chosen to stay readable;
    - **Location**: type the place, then pick it from the list or choose **Create "…"** to add a new one. Places are reused across jobs;
-   - **Time from home (min)**: shown when the place is not your home. These are the minutes needed to get there from home; you can also change them later in Travel.
+   - **Time from home (min)**: shown when the place is not your home. These are the minutes needed to get there from home; you can also change them later in Travel. Filling it in makes ShiftBook create the place **Home**, which you then find in Travel like the others. It is used only for conflict warnings and generates no reimbursement or pay ([section 5](#5-set-travel-times)). For a job you do from home, for example telemedicine, type **Home** in the **Location** field: no time from home is asked.
 3. Fill in **The pay**:
-   - **Pay model**: **Hourly**, **Per service** (an amount for each service you do during the shift) or **Fixed per shift** (the same amount whatever the length);
+   - **Pay model**:
+     - **Hourly**: the rate is for one hour and each minute of the shift is paid in proportion;
+     - **Per service**: the pay is the rate times the number of services you enter in the shift (the **Services** field). The length does not matter;
+     - **Fixed per shift**: the same amount whatever the length;
+     - **Employee (salary)**: for an employee contract, see [The employee model](#the-employee-model);
    - **Rate**, for example 25.50;
    - **Currency**: euro or Polish zloty;
-   - **Estimated taxes and contributions (%)**: the part of your gross pay that goes to taxes, for example 22. It is only used to estimate the net.
+   - **Estimated taxes and contributions (%)**: the part of your gross pay that goes to taxes, for example 22. It is only used to estimate the net;
+   - optionally, the collapsible section **Night, weekend and holiday rates**: see [below](#night-weekend-and-holiday-rates).
 4. Press **Save**. After your first job, ShiftBook offers to **Add the first shift** straight away.
 
 To change a job press **Edit**. A job you no longer work for can be **archived**: it disappears from the choices for new shifts but stays in past months. Archived jobs are listed at the bottom of the page and can be **restored**.
+
+### Night, weekend and holiday rates
+
+If some hours are paid more, open the collapsible section **Night, weekend and holiday rates** in the job form. Under the title is the rule: "Empty = base rate. Where a rate is set, it replaces the base rate for those hours."
+
+- **Night**, **Weekend** and **Holiday** are three fields, each in the unit of the pay model: per hour, per service or per shift. Leave empty the ones you do not need.
+- **Night from** and **Night until** say when the night starts and ends. They start at 22:00 and 06:00.
+- The weekend is Saturday and Sunday.
+- **Holiday country** (Italy or Poland) decides which days count as holidays. It starts as Poland if the currency is the zloty, otherwise Italy.
+- The rate of a band **replaces** the base rate, it does not add to it. If several bands apply to the same hour (for example night and holiday), the highest wins.
+
+How it applies depends on the pay model:
+
+- **Hourly**: each minute is paid at the rate of its band. With a base of 20 per hour, night 28 and a shift from 20:00 to 02:00 (no weekend or holiday rates), the pay is 2 hours × 20 + 4 hours × 28 = 152.
+- **Per service** and **Fixed per shift**: the whole pay of the shift uses the band in which the shift starts.
+
+The **Holiday** field of the shift is explained in [section 6](#6-add-a-shift).
+
+### The employee model
+
+With **Employee (salary)** the pay does not depend on the single shifts.
+
+- Normal shifts add no pay: they show "included in the salary".
+- In the job you enter the monthly salary (**Monthly gross salary**; if you already know the amount you receive, tick **The amounts I enter are net**) and the **Overtime, per hour** rate.
+- For an extra shift, tick **Overtime** in the shift form: that shift is paid separately at the job's overtime rate, and the form shows "Paid separately" with the hourly rate.
+- The night, weekend and holiday rates apply to overtime only.
+- In the summary overtime has its own line, "Job name · Overtime". In the CSV the Type column says "overtime".
+- The model of an employee job cannot be changed: create a new job to change it.
 
 ## 5. Set travel times
 
@@ -92,7 +128,9 @@ Open **Travel** (on a phone: **More**, then **Travel**).
 - **Place names**: rename a place here; the change shows in every job that uses it.
 - **Times between places**: one field for each pair of places. Leave it empty to use the default time, which is shown inside the field.
 
-Places are created together with jobs, so this page fills up as you add jobs.
+Places are created together with jobs, so this page fills up as you add jobs. **Home** appears among the places if in a job you filled in **Time from home (min)**.
+
+These times are used only for conflict warnings between two consecutive shifts ([section 9](#9-conflict-warnings)). There is no check between home and the first shift of the day, and they generate no reimbursement or pay for travel.
 
 ## 6. Add a shift
 
@@ -108,14 +146,18 @@ There are several ways to open the **New shift** form:
 In the form:
 
 1. **Job**: pick the job. If you have none yet, the form offers to create one.
-2. **Start** and **End**. A night shift can end the next day: the form shows **Ends the next day**. A shift lasts at most 24 hours and counts on the day it starts.
-3. **Services**: only for jobs paid per service, the number of services done.
-4. **Status**: shown when you edit a shift, and for a new shift that is already over (a new shift in the future is always planned). **Done** counts in the summary; **Not worked** stays visible but does not count anywhere.
-5. **Note**: free text, up to 500 characters. Do not enter patient data or other health data.
-6. Below the times you see the length and the expected gross, for example "7 h 40 min · €180.00 gross".
-7. Press **Save**.
+2. **Start** and **End**. A night shift can end the next day: the form shows **Ends the next day**. A shift lasts at most 24 hours and counts on the day and in the month in which it starts: a shift that crosses midnight, even at the end of the month, goes entirely in the month it starts, in the summary and in the CSV.
+3. **Services**: only for jobs paid per service, the number of services done, a whole number from 0 to 1000. The pay is the rate times this number; the length does not matter.
+4. **Holiday**: shown only if the job has a Holiday rate ([Night, weekend and holiday rates](#night-weekend-and-holiday-rates)). **Automatic (yes)** or **Automatic (no)** follows the calendar of the holiday country; **Always a holiday** and **Never a holiday** force the choice. A manual choice applies to the day the shift starts: after midnight the calendar decides.
+5. **Overtime**: only for employee jobs. Ticked, the shift is paid separately ([The employee model](#the-employee-model)).
+6. **Status**: shown when you edit a shift, and for a new shift that is already over (a new shift in the future is always planned). **Done** counts in the summary; **Not worked** stays visible but does not count anywhere.
+7. **Note**: free text, up to 500 characters. Do not enter patient data or other health data.
+8. Below the times you see the length and the expected gross, for example "7 h 40 min · €180.00 gross".
+9. Press **Save**.
 
 To change or delete a shift, tap it in the calendar or press the pencil next to it on the day page. **Delete** asks for a confirmation.
+
+**Time zone.** A new shift takes the time zone of the device you create it on; an existing shift keeps its own. You cannot choose or change it.
 
 ## 7. Confirm past shifts
 
@@ -127,9 +169,11 @@ On the day page the shift asks **Confirm?**:
 
 - **Yes**: the shift becomes **Done** and counts in the summary;
 - **No**: the shift becomes **Not worked**. It stays visible, struck through, and does not count;
-- different times? Press the pencil, correct start and end, and save it as **Done**.
+- different times? Tap the shift (or press the pencil next to it), correct start and end, and save it as **Done**.
 
-The summary lists the shifts still to confirm, so none get lost at the end of the month.
+If the job of the shift has been deleted, only **Not worked** is offered. When you confirm, the pay conditions of that moment stay fixed on the shift.
+
+The summary lists the shifts still to confirm, under **To confirm (n)**, so none get lost at the end of the month.
 
 ## 8. Read the calendar
 
@@ -171,14 +215,16 @@ For each job and in total:
 
 | Column | What it means |
 |---|---|
-| Hours worked | Hours of the shifts marked Done |
-| Still to do | Hours of the planned shifts still ahead |
-| Gross | Expected pay of the month, for the shifts done and those still planned: hours × rate, services × rate, or shifts × amount, depending on the pay model |
+| Hours worked | Hours of the shifts confirmed as done |
+| Still to do | Hours of the planned shifts that have not ended yet |
+| Gross | Pay of the shifts done plus that of the planned shifts not yet ended: hours × rate, services × rate, or shifts × amount, depending on the pay model |
 | Estimated net | Gross minus the tax percentage of each job |
+
+The gross is therefore a forecast of the month, not only what you have already worked. The summary does not show the amount of the worked shifts alone: at the end of the month, once no future shifts are left and you have confirmed the past ones, the gross equals what you earned. A planned shift that has ended but is not confirmed is in neither the hours nor the gross: it stays in **To confirm (n)** until you confirm it. Shifts marked **Not worked** never count. A shift that crosses midnight counts in the month it starts. For an employee job, overtime has its own line, "Job name · Overtime".
 
 At the top, two boxes show the estimated net and the gross of the month. With jobs in different currencies, each currency has its own totals.
 
-If some past shifts are still to confirm, a notice tells you how much pay is on hold: those amounts are not in the gross until you confirm them. Press **Confirm** next to the shift, or open it to correct the times.
+If some past shifts are still to confirm, a notice tells you how much pay is on hold: those amounts are not in the gross until you confirm them. Press **Confirm** next to the shift. Different times? Tap the shift to correct it.
 
 The net is an estimate: under the Italian flat-rate regime, for example, taxes are calculated on your total income, not shift by shift.
 
@@ -186,12 +232,12 @@ The net is an estimate: under the Italian flat-rate regime, for example, taxes a
 
 From the **Summary** of the month:
 
-- **Download CSV**: one row per shift with date, job, start, end, hours, services, gross, estimated net, currency, place, status and note. By default the file uses the Italian spreadsheet format (semicolon and decimal comma). If it goes to software set to English, open **CSV file options** and tick **International format (comma and dot)** first.
+- **Download CSV**: one row per shift with date, job, start, end, hours, services, gross, estimated net, currency, place, status, note and type (the **Type** column says whether the row is a shift, overtime or a salary, the latter for employee jobs). By default the file uses the Italian spreadsheet format (semicolon and decimal comma). If it goes to software set to English, open **CSV file options** and tick **International format (comma and dot)** first.
 - **PDF / Print**: opens a printable page of the month. Choose **All jobs** or a single job, press **Print** and select "Save as PDF" in the print window to get a file to attach to an invoice.
 
 ![Printable month](./assets/en/print-desktop.png)
 
-Past shifts still to confirm appear in both files marked **To confirm**, and are not included in the totals.
+Past shifts still to confirm appear in both files marked **To confirm**, and are not included in the totals. Shifts that cross midnight appear on the day they start.
 
 ## 12. Profile and settings
 
@@ -200,7 +246,7 @@ Past shifts still to confirm appear in both files marked **To confirm**, and are
 In **Profile** (on a phone: **More**, then **Profile**):
 
 - **Sign out**;
-- **Language**: Italiano, English or Polski. The choice is saved in your account;
+- **Language**: Italiano, English or Polski. The choice is saved in your account and, after you sign in, wins over the one chosen on the sign-in screen. On the first sign-in the account takes the language you were using;
 - **Theme**: light or dark;
 - **Currency proposed for new jobs**: euro or zloty;
 - **Week starts on**: Monday or Sunday;
@@ -234,22 +280,33 @@ When a new version is published, a **New version available** notice appears: pre
 
 Deletion removes the account and all its data, on the server and on the device, and cannot be undone. It needs a connection. If it is interrupted, it resumes at your next sign-in.
 
-## 15. Troubleshooting
+## 15. What ShiftBook does not do
+
+Features you might look for that are not in the app:
+
+- **Recurring shifts or copying a shift**: each shift is added by hand, one at a time. With the AI assistant you can import the shifts of a calendar in one go ([section 17](#17-shiftbook-and-ai-assistants-mcp)); in the app you cannot.
+- **Reimbursement or pay for travel**: travel times are used only for conflict warnings between two consecutive shifts and generate no amounts.
+- **A check between home and the first shift of the day**: the warnings compare only two consecutive shifts.
+- **Time zone change**: a new shift takes the time zone of the device, an existing one keeps its own, and you cannot change it.
+- **Adding a password to a Google account**: the app does not allow it. To use the AI assistant you need an account created with email and password.
+
+## 16. Troubleshooting
 
 | What you see | What to do |
 |---|---|
 | "The email is not verified yet" | Open the link in the verification email (check spam), then press **I have verified**. **Resend email** sends a new one |
 | "Your browser blocked the Google window" | Allow pop-ups for the site and try again |
 | "This email is already registered with a different sign-in method" | Sign in the way you used the first time (Google or email and password) |
+| A past shift is missing from the gross in the summary | It is **To confirm**: confirm it with **Yes** in the day agenda or with **Confirm** in the summary |
 | "This shift has not ended yet" | A shift can be marked Done only after its end time. Save it as planned, or correct the end time |
 | "Check the times: they must exist on that day" | The time falls in the hour skipped by the clock change, or the shift is longer than 24 hours |
 | "Could not load …" with **Try again** | Check the connection and press **Try again** |
-| "Saving failed" | The server refused the change. What you entered is kept: press **Try again** |
+| "Saving failed" | The server refused the change. What you entered is kept: press **Try again**. If it happens on every save, check that you verified your email ([section 2](#2-create-your-account-and-sign-in)) |
 | "For security, sign out, sign in again and retry" | Some actions, like deleting the account, need a recent sign-in |
 
-Questions about your data or the service: andreabonacci95@protonmail.com.
+Questions about your data or the service, or an error you do not find here: write to andreabonacci95@protonmail.com and say what you were doing and what you saw. A security vulnerability is reported as explained in [SECURITY](../SECURITY.md).
 
-## 16. ShiftBook and AI assistants (MCP)
+## 17. ShiftBook and AI assistants (MCP)
 
 ### What it is
 
@@ -277,13 +334,19 @@ Three things to know:
 ### Requirements
 
 - **Node.js 20 or later.** You download it from [nodejs.org](https://nodejs.org); `node --version` tells you which version is installed.
-- **Linux or macOS.** On Windows, use it inside WSL.
-- A ShiftBook account with email and password, with the email verified. Without verification the app and the program refuse to save anything. If you sign in to the app only with Google you have no ShiftBook password, and the program has no way to sign in.
-- An MCP-compatible assistant, for example Claude Code or Claude Desktop.
+- **Linux or macOS.** On Windows, use it inside WSL (Windows Subsystem for Linux), the Linux environment that Windows can run inside itself: the commands in this guide go in its terminal.
+- A ShiftBook account with email and password, with the email verified. Without verification the app and the program refuse to save anything. If you sign in to the app only with Google you have no ShiftBook password, and the program has no way to sign in. The app does not let you add a password to an account created with Google: you need an account created with email and password (with another email, if yours is already registered with Google). It is a separate account: the jobs and shifts of the Google account stay there and the app has no way to import them into the new one, so decide at the start which account to use.
+- An MCP-compatible assistant, for example Claude Code or Claude Desktop. Claude Desktop is downloaded from [claude.ai/download](https://claude.ai/download); for Claude Code see the [official documentation](https://docs.claude.com/en/docs/claude-code), which also explains how to install it. If you have neither yet, Claude Desktop is the simplest: it installs like a normal app.
+
+### If you start from scratch on a Mac
+
+1. **Open the Terminal.** Press Cmd+Space, type "Terminal" (or "Terminale", if the Mac is in Italian) and press Return. A window opens where you paste the commands of this guide, one at a time, pressing Return after each.
+2. **Check Node.js.** Type `node --version` and press Return. If it answers with version 20 or later, you are set.
+3. **If it answers with an error or an older version, install it.** Go to [nodejs.org](https://nodejs.org), download the installer of the **LTS** version, open it and follow the steps. Then type `node --version` again: it must show version 20 or later.
 
 ### Install and verify
 
-The commands go in the Terminal. Download the files from the latest release and check that the program is the published one:
+The commands go in the Terminal. Download the files from the latest release (the most recent version published on the project's [releases page](https://github.com/AndreaBonn/ShiftBook/releases)) and check that the program is the published one:
 
 ```bash
 mkdir -p ~/.local/share/shiftbook-mcp && cd ~/.local/share/shiftbook-mcp
@@ -369,7 +432,7 @@ Save the file, quit Claude Desktop completely (on macOS Cmd+Q, closing the windo
 
 ### Ask for confirmation on the three actions that write
 
-Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `preview_shifts` (which computes a preview without saving it). Three write into your account: `apply_preview` (adds the shifts of a preview), `set_shift_status` (marks a shift done or not worked) and `set_shift_note` (writes or removes a note). Configure your assistant so that it asks your permission every time it uses these three, and do not put them on an automatic-approval list: when the assistant asks whether to allow a tool, allow these three once, never always. The program guarantees that it writes exactly the preview it produced; that you have seen that preview is up to the assistant's confirmation.
+Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `preview_shifts` (which computes a preview without saving it). Three write into your account: `apply_preview` (adds the shifts of a preview), `set_shift_status` (marks a shift done or not worked) and `set_shift_note` (writes or removes a note). Configure your assistant so that it asks your permission every time it uses these three, and do not put them on an automatic-approval list: Claude Code and Claude Desktop ask for permission when the assistant uses a tool: for these three pick the option that allows it once, never the one that always allows it. In Claude Code, do not add them to the `permissions.allow` list of the settings either. The program guarantees that it writes exactly the preview it produced; that you have seen that preview is up to the assistant's confirmation.
 
 ### Examples of requests
 
@@ -387,7 +450,7 @@ Four of the tools only read: `list_jobs`, `list_shifts`, `month_summary` and `pr
 2. It shows you the preview: the shifts it would add, the ones skipped because they are already in your account (same job, same start and end), overlaps and shifts too close to travel between places, and the shifts that are in the past.
 3. You read it, ask for corrections if needed, then confirm. Only then are the shifts written, all together.
 
-Overlaps and travel conflicts are reported and do not block the writing, exactly as in the app. A preview is valid for 15 minutes and only in the session that produced it. If your data changed in the meantime, for instance because you edited a shift from your phone, the program refuses to write and the assistant asks for a new preview. If the connection drops while writing, repeating the confirmation on the same preview does not create copies.
+Overlaps and travel conflicts are reported and do not block the writing, exactly as in the app. A preview is valid for 15 minutes and only until the assistant is closed or restarted: after that you need a new one. If your data changed in the meantime, for instance because you edited a shift from your phone, the program refuses to write and the assistant asks for a new preview. If the connection drops while writing, repeating the confirmation on the same preview does not create copies.
 
 A preview holds from 1 to 100 shifts. Hourly limit: 100 write operations and 600 previewed shifts. It is not a quota of your account: it stops an assistant that goes wrong and repeats itself in a loop, and it starts again from zero each time the assistant starts the program.
 
