@@ -18,7 +18,7 @@ The shift calendar for people who work for several clients: every job in its own
 
 ## Who it is for
 
-Freelancers and self-employed workers who split their week between different clients and places: a clinic in the morning, a hospital shift, a few hours of telemedicine from home, home visits paid per service. ShiftBook takes the place of the spreadsheet where those hours usually end up.
+Freelancers and self-employed workers who split their week between different clients and places: a clinic in the morning, a hospital shift, a few hours of telemedicine from home, home visits paid per service. It fits any work paid by the hour, by the piece or by the shift, from a bar to translations. ShiftBook takes the place of the spreadsheet where those hours usually end up.
 
 ## What you can do with it
 
@@ -45,7 +45,7 @@ Once its end time has passed, a shift asks for a one-tap confirmation: **Yes** (
 
 ### Hand the numbers to your accountant
 
-Download the month as a CSV, in the format spreadsheets set to Italian expect (semicolon and decimal comma) or in the international one, or print it as a PDF, for all jobs or one job at a time, to attach to an invoice.
+Download the month as a CSV, in the format spreadsheets set to Italian or Polish expect (semicolon and decimal comma) or in the international one, or print it as a PDF, for all jobs or one job at a time, to attach to an invoice.
 
 ![Printable month for the invoice](./docs/assets/en/print-desktop.png)
 
@@ -96,9 +96,9 @@ For personal use, the author connected ShiftBook to a personal AI assistant thro
 
 English, Italian and Polish, with a light and a dark theme. You choose the language on the sign-in screen or in the Profile: after you sign in, the one saved in your account applies.
 
-## Security
+## Contact and security
 
-For an error in the app or a question, write to andreabonacci95@protonmail.com. To report a vulnerability, see [SECURITY.md](./SECURITY.md).
+For an error in the app or a question, write to andreabonacci95@protonmail.com. To report a vulnerability, see [SECURITY.md](./SECURITY.md). The [privacy policy](https://shiftbook-by-bonn.web.app/privacy) can be read without an account.
 
 ## License
 

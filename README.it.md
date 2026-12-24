@@ -18,7 +18,7 @@ Il calendario dei turni per chi lavora per più committenti: ogni lavoro con il 
 
 ## A chi serve
 
-A liberi professionisti e lavoratori autonomi che dividono la settimana fra committenti e luoghi diversi: la clinica al mattino, un turno in ospedale, qualche ora di telemedicina da casa, visite a domicilio pagate a prestazione. ShiftBook prende il posto del foglio Excel dove di solito finiscono quelle ore.
+A liberi professionisti e lavoratori autonomi che dividono la settimana fra committenti e luoghi diversi: la clinica al mattino, un turno in ospedale, qualche ora di telemedicina da casa, visite a domicilio pagate a prestazione. Va bene per ogni lavoro pagato a ore, a prestazione o a turno, dal bar alle traduzioni. ShiftBook prende il posto del foglio Excel dove di solito finiscono quelle ore.
 
 ## Cosa puoi fare
 
@@ -45,7 +45,7 @@ Passata l'ora di fine, il turno chiede una conferma con un tocco: **Sì** (svolt
 
 ### Passare i numeri al commercialista
 
-Scarica il mese in CSV, nel formato che si aspettano i fogli di calcolo in italiano (punto e virgola e virgola decimale) o in quello internazionale, oppure stampalo in PDF, per tutti i lavori o per uno solo, da allegare alla fattura.
+Scarica il mese in CSV, nel formato che si aspettano i fogli di calcolo in italiano o in polacco (punto e virgola e virgola decimale) o in quello internazionale, oppure stampalo in PDF, per tutti i lavori o per uno solo, da allegare alla fattura.
 
 ![Mese stampabile per la fattura](./docs/assets/it/print-desktop.png)
 
@@ -96,9 +96,9 @@ Per uso personale, l'autore ha collegato ShiftBook al proprio assistente AI con 
 
 Italiano, inglese e polacco, con tema chiaro e scuro. La lingua si sceglie nella schermata di accesso o nel Profilo: dopo l'accesso vale quella salvata nel tuo account.
 
-## Sicurezza
+## Contatti e sicurezza
 
-Per un errore dell'app o una domanda, scrivi a andreabonacci95@protonmail.com. Per segnalare una vulnerabilità, consulta [SECURITY.it.md](./SECURITY.it.md).
+Per un errore dell'app o una domanda, scrivi a andreabonacci95@protonmail.com. Per segnalare una vulnerabilità, consulta [SECURITY.it.md](./SECURITY.it.md). L'[informativa privacy](https://shiftbook-by-bonn.web.app/privacy) si legge anche senza account.
 
 ## Licenza
 

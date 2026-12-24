@@ -63,7 +63,7 @@ On your first sign-in a short tutorial in 5 steps shows the main ideas. You can 
 
 On a computer all sections are in the bar at the top. On a phone the bar is at the bottom: **Travel** and **Profile** are under **More**.
 
-Until you have a job and a shift, the **Start here** box on the first page guides you through the two steps.
+Until you have a job and a shift, the **Start here** box on the **Today** page guides you through the two steps.
 
 ## 4. Create your jobs
 
@@ -74,7 +74,7 @@ Until you have a job and a shift, the **Start here** box on the first page guide
    - **Name**, for example "Rossi Clinic";
    - **Colour**, from a palette of 8 colours chosen to stay readable;
    - **Location**: type the place, then pick it from the list or choose **Create "…"** to add a new one. Places are reused across jobs;
-   - **Time from home (min)**: shown when the place is not your home. These are the minutes needed to get there from home; you can also change them later in Travel. Filling it in makes ShiftBook create the place **Home**, which you then find in Travel like the others. It is used only for conflict warnings and generates no reimbursement or pay ([section 5](#5-set-travel-times)). For a job you do from home, for example telemedicine, type **Home** in the **Location** field: no time from home is asked.
+   - **Time from home (min)**: shown when the place is not your home. These are the minutes needed to get there from home; you can also change them later in Travel. Filling it in makes ShiftBook create the place **Home**, which you then find in Travel like the others. It matters only when a shift takes place at Home, for the warning between it and the shift before or after; it generates no reimbursement or pay ([section 5](#5-set-travel-times)). For a job you do from home, for example telemedicine, type **Home** in the **Location** field: no time from home is asked.
 3. Fill in **The pay**:
    - **Pay model**:
      - **Hourly**: the rate is for one hour and each minute of the shift is paid in proportion;
@@ -104,7 +104,7 @@ If some hours are paid more, open the collapsible section **Night, weekend and h
 How it applies depends on the pay model:
 
 - **Hourly**: each minute is paid at the rate of its band. With a base of 20 per hour, night 28 and a shift from 20:00 to 02:00 (no weekend or holiday rates), the pay is 2 hours × 20 + 4 hours × 28 = 152.
-- **Per service** and **Fixed per shift**: the whole pay of the shift uses the band in which the shift starts.
+- **Per service** and **Fixed per shift**: the whole pay of the shift uses the band in which the shift starts. With a night band from 22:00, a fixed shift starting at 21:59 is paid at the base rate and one starting at 22:00 at the night rate, whatever its length.
 
 The **Holiday** field of the shift is explained in [section 6](#6-add-a-shift).
 
@@ -149,9 +149,9 @@ In the form:
 1. **Job**: pick the job. If you have none yet, the form offers to create one.
 2. **Start** and **End**. A night shift can end the next day: the form shows **Ends the next day**. A shift lasts at most 24 hours and counts on the day and in the month in which it starts: a shift that crosses midnight, even at the end of the month, goes entirely in the month it starts, in the summary and in the CSV.
 3. **Services**: only for jobs paid per service, the number of services done, a whole number from 0 to 1000. The pay is the rate times this number; the length does not matter.
-4. **Holiday**: shown only if the job has a Holiday rate ([Night, weekend and holiday rates](#night-weekend-and-holiday-rates)). Leave **Automatic**: it follows the calendar of the holiday country, and the brackets say what that calendar decided for this day (**Automatic (yes)** = it is a holiday). Choose **Always a holiday** or **Never a holiday** only to override it. The choice covers the day the shift starts: for a shift that runs past midnight, the hours after midnight follow the calendar of the next day. Example: a bar shift from 20:00 on 31 December to 03:00 on 1 January gets the holiday rate from midnight on, because 1 January is a holiday.
+4. **Holiday**: shown only if the job has a Holiday rate ([Night, weekend and holiday rates](#night-weekend-and-holiday-rates)). Leave **Automatic**: it follows the calendar of the holiday country, and the brackets say what that calendar decided for this day (**Automatic (yes)** = it is a holiday). Choose **Always a holiday** or **Never a holiday** only to override it. The choice, even **Always a holiday**, covers only the day the shift starts: for a shift that runs past midnight, the hours after midnight follow the calendar of the next day. Example: a bar shift from 20:00 on 31 December to 03:00 on 1 January gets the holiday rate from midnight on, because 1 January is a holiday.
 5. **Overtime**: only for employee jobs. Ticked, the shift is paid separately ([The employee model](#the-employee-model)).
-6. **Status**: shown when you edit a shift, and for a new shift that is already over (a new shift in the future is always planned). **Done** counts in the summary; **Not worked** stays visible but does not count anywhere.
+6. **Status**: shown when you edit a shift, and for a new shift that is already over (a new shift in the future is always planned). For a past shift you add afterwards it starts as **Planned**: choose **Done** if you worked it, otherwise it waits in **To confirm** and stays out of the gross. **Done** counts in the summary; **Not worked** stays visible but does not count anywhere.
 7. **Note**: free text, up to 500 characters. Do not enter patient data or other health data.
 8. Below the times you see the length and the expected gross, for example "7 h 40 min · €180.00 gross".
 9. Press **Save**.
@@ -188,7 +188,7 @@ The summary lists the shifts still to confirm, under **To confirm (n)**, so none
 | Mark | Meaning |
 |---|---|
 | Dashed border | Planned shift |
-| Solid border | Completed shift |
+| Solid border | Done shift |
 | Question mark | To confirm |
 | Struck-through text | Not worked |
 | Triangle | Possible conflict with another shift or with the travel time |

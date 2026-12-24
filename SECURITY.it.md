@@ -34,7 +34,7 @@ L'app non ha un server proprio: il browser parla direttamente con Google Firebas
 - **Protezioni del browser**: l'app non può essere incorporata in altri siti, e l'accesso a fotocamera, microfono, posizione, pagamenti e USB è disattivato.
 - **Export sicuro per i fogli di calcolo**: nel CSV il testo che inizia come una formula viene neutralizzato.
 - **Nessun tracciamento**: niente analytics, niente pubblicità, niente profilazione.
-- **Dove stanno i dati**: in Firestore, nella multi-region europea `eur3`. I dati di accesso possono essere trattati da Firebase Authentication anche negli Stati Uniti, come indicato nell'informativa privacy.
+- **Dove stanno i dati**: in Firestore, nella multi-region europea `eur3`. I dati di accesso possono essere trattati da Firebase Authentication anche negli Stati Uniti, come indicato nell'[informativa privacy](https://shiftbook-by-bonn.web.app/privacy).
 
 Lacune note:
 

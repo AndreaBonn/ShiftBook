@@ -63,7 +63,7 @@ Al primo accesso un breve tutorial in 5 passi mostra le idee principali. Puoi sa
 
 Sul computer tutte le sezioni stanno nella barra in alto. Sul telefono la barra è in basso: **Spostamenti** e **Profilo** stanno sotto **Altro**.
 
-Finché non hai un lavoro e un turno, il riquadro **Inizia da qui** nella prima pagina ti guida nei due passi.
+Finché non hai un lavoro e un turno, il riquadro **Inizia da qui** nella pagina **Oggi** ti guida nei due passi.
 
 ## 4. Crea i tuoi lavori
 
@@ -74,7 +74,7 @@ Finché non hai un lavoro e un turno, il riquadro **Inizia da qui** nella prima 
    - **Nome**, per esempio "Clinica Rossi";
    - **Colore**, da una palette di 8 colori scelti per restare leggibili;
    - **Luogo**: scrivi il posto, poi sceglilo dall'elenco o premi **Crea «…»** per aggiungerne uno nuovo. I luoghi si riusano fra i lavori;
-   - **Tempo da casa (min)**: compare quando il luogo non è casa tua. Sono i minuti che servono per arrivarci da casa; puoi cambiarli anche dopo in Spostamenti. Compilandolo, ShiftBook crea il luogo **Casa**, che poi trovi in Spostamenti come gli altri. Serve solo agli avvisi di conflitto e non genera rimborsi né compensi ([sezione 5](#5-imposta-i-tempi-di-spostamento)). Per un lavoro che fai da casa, per esempio in telemedicina, scrivi **Casa** nel campo **Luogo**: il tempo da casa non viene chiesto.
+   - **Tempo da casa (min)**: compare quando il luogo non è casa tua. Sono i minuti che servono per arrivarci da casa; puoi cambiarli anche dopo in Spostamenti. Compilandolo, ShiftBook crea il luogo **Casa**, che poi trovi in Spostamenti come gli altri. Conta solo quando un turno si svolge a Casa, per l'avviso fra quel turno e quello prima o dopo; non genera rimborsi né compensi ([sezione 5](#5-imposta-i-tempi-di-spostamento)). Per un lavoro che fai da casa, per esempio in telemedicina, scrivi **Casa** nel campo **Luogo**: il tempo da casa non viene chiesto.
 3. Compila **La paga**:
    - **Modello di paga**:
      - **A ore**: la tariffa è quella di un'ora e ogni minuto del turno è pagato in proporzione;
@@ -104,7 +104,7 @@ Se certe ore sono pagate di più, nel modulo del lavoro apri la sezione richiudi
 Come si applica dipende dal modello di paga:
 
 - **A ore**: ogni minuto è pagato alla tariffa della sua fascia. Con base 20 all'ora, notte 28 e un turno dalle 20:00 alle 02:00 (senza tariffe weekend e festivi), la paga è 2 ore × 20 + 4 ore × 28 = 152.
-- **A prestazione** e **Turno fisso**: tutta la paga del turno usa la fascia in cui cade l'inizio del turno.
+- **A prestazione** e **Turno fisso**: tutta la paga del turno usa la fascia in cui cade l'inizio del turno. Con la notte dalle 22:00, un turno fisso che inizia alle 21:59 è pagato a tariffa base e uno che inizia alle 22:00 a tariffa notte, qualunque sia la durata.
 
 Il campo **Festivo** del turno è spiegato nella [sezione 6](#6-aggiungi-un-turno).
 
@@ -149,9 +149,9 @@ Nel modulo:
 1. **Lavoro**: scegli il lavoro. Se non ne hai ancora, il modulo ti propone di crearne uno.
 2. **Inizio** e **Fine**. Un turno di notte può finire il giorno dopo: il modulo mostra **Termina il giorno dopo**. Un turno dura al massimo 24 ore e conta nel giorno e nel mese in cui inizia: un turno a cavallo di mezzanotte, anche a fine mese, va tutto nel mese d'inizio, sia nel riepilogo sia nel CSV.
 3. **Prestazioni**: solo per i lavori pagati a prestazione, il numero di prestazioni svolte, un numero intero da 0 a 1000. La paga è la tariffa per questo numero; la durata non conta.
-4. **Festivo**: compare solo se il lavoro ha una tariffa Festivi ([Tariffe di notte, weekend e festivi](#tariffe-di-notte-weekend-e-festivi)). Lascia **Automatico**: segue il calendario del paese dei festivi, e tra parentesi vedi cosa ha deciso per quel giorno (**Automatico (sì)** = è festivo). Scegli **Sempre festivo** o **Mai festivo** solo per correggerlo. La scelta vale per il giorno in cui il turno inizia: in un turno che supera la mezzanotte, le ore dopo mezzanotte seguono il calendario del giorno dopo. Esempio: un turno al bar dalle 20:00 del 31 dicembre alle 03:00 del 1° gennaio ha la tariffa festiva da mezzanotte, perché il 1° gennaio è festivo.
+4. **Festivo**: compare solo se il lavoro ha una tariffa Festivi ([Tariffe di notte, weekend e festivi](#tariffe-di-notte-weekend-e-festivi)). Lascia **Automatico**: segue il calendario del paese dei festivi, e tra parentesi vedi cosa ha deciso per quel giorno (**Automatico (sì)** = è festivo). Scegli **Sempre festivo** o **Mai festivo** solo per correggerlo. La scelta, anche **Sempre festivo**, vale solo per il giorno in cui il turno inizia: in un turno che supera la mezzanotte, le ore dopo mezzanotte seguono il calendario del giorno dopo. Esempio: un turno al bar dalle 20:00 del 31 dicembre alle 03:00 del 1° gennaio ha la tariffa festiva da mezzanotte, perché il 1° gennaio è festivo.
 5. **Straordinario**: solo per i lavori da dipendente. Spuntata, il turno è pagato a parte ([Il modello da dipendente](#il-modello-da-dipendente)).
-6. **Stato**: compare quando modifichi un turno, e per un turno nuovo già finito (un turno nuovo nel futuro è sempre pianificato). **Svolto** conta nel riepilogo; **Non svolto** resta visibile ma non conta da nessuna parte.
+6. **Stato**: compare quando modifichi un turno, e per un turno nuovo già finito (un turno nuovo nel futuro è sempre pianificato). Per un turno passato inserito a posteriori parte da **Pianificato**: scegli **Svolto** se l'hai fatto, altrimenti resta in **Da confermare** e non entra nel lordo. **Svolto** conta nel riepilogo; **Non svolto** resta visibile ma non conta da nessuna parte.
 7. **Nota**: testo libero, fino a 500 caratteri. Non inserire dati di pazienti o altri dati sanitari.
 8. Sotto gli orari vedi la durata e il lordo previsto, per esempio "7 h 40 min · 180,00 € lordi".
 9. Premi **Salva**.

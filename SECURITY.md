@@ -34,7 +34,7 @@ The app has no server of its own: the browser talks directly to Google Firebase,
 - **Browser protections**: the app cannot be embedded in other sites, and camera, microphone, location, payment and USB access are disabled.
 - **Spreadsheet-safe export**: text in the CSV export is neutralised when it starts like a spreadsheet formula.
 - **No tracking**: no analytics, no advertising, no profiling.
-- **Data location**: stored in Firestore in the European multi-region `eur3`. Sign-in data may also be processed by Firebase Authentication in the United States, as stated in the privacy policy.
+- **Data location**: stored in Firestore in the European multi-region `eur3`. Sign-in data may also be processed by Firebase Authentication in the United States, as stated in the [privacy policy](https://shiftbook-by-bonn.web.app/privacy).
 
 Known gaps:
 
