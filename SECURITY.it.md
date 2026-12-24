@@ -42,17 +42,6 @@ Lacune note:
 - La lunghezza minima della password è di 6 caratteri.
 - Firebase App Check non è attivo.
 
-## Accesso da assistenti AI (facoltativo)
-
-ShiftBook MCP è un programma separato, pubblicato come file a ogni release, che gira sul computer di chi lo installa e permette a un assistente AI di leggere e modificare i turni di quella persona. Non aggiunge un server: il programma parla direttamente con Firebase con l'email e la password dell'utente, con le stesse regole di sicurezza dell'app. L'uso è descritto nella [guida utente](./docs/user-guide.it.md#17-shiftbook-e-gli-assistenti-ai-mcp).
-
-- **Un file di credenziali locale.** L'installazione salva email e password in `~/.config/shiftbook-mcp/credentials.json`, leggibile solo dall'utente (permessi 600, cartella 700). La password è in chiaro: chi può leggere il file può entrare nell'account. Il programma non parte se il file è un collegamento simbolico, appartiene a un altro utente o ha permessi più larghi.
-- **Scritture limitate.** Il programma scrive solo turni: ne aggiunge di nuovi, segna come svolto o non svolto un turno pianificato, scrive o toglie una nota. Non cancella mai, non cambia gli orari di un turno esistente e non tocca lavori, luoghi, tempi di spostamento né impostazioni. Il limite sta nel codice del programma e nei test che lo controllano, non nel database: la credenziale che usa potrebbe fare di più, perché le regole del database conoscono solo il proprietario dell'account.
-- **Un tetto alle scritture.** Al massimo 100 chiamate di scrittura e 600 turni in anteprima all'ora.
-- **Niente viene scritto senza anteprima.** I turni nuovi si scrivono solo da un'anteprima prodotta dal programma, che rifiuta di scrivere se nel frattempo i dati sono cambiati. Che l'utente abbia visto l'anteprima lo garantisce l'assistente: tieni attiva la sua conferma per aggiungere turni, segnarli e scrivere note.
-- **Nessun server intermedio.** Oltre a Firebase, il programma fa una sola richiesta durante l'installazione, per leggere dal sito la configurazione pubblica dell'app.
-- **Testo di terzi.** Note e nomi dei lavori possono arrivare da un calendario letto dall'assistente: vanno trattati come dati. In una conversazione che ha letto un'email o un documento ostile non approvare le scritture in automatico.
-
 ## Best practice per gli utenti
 
 - Usa l'app su dispositivi tuoi: finché sei connesso, i turni restano anche nel browser perché l'app funzioni offline. Sui dispositivi condivisi esci dall'account.

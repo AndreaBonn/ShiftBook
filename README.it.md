@@ -78,16 +78,6 @@ L'elenco è anche nella [guida utente](./docs/user-guide.it.md#15-cosa-shiftbook
 
 La [guida utente](./docs/user-guide.it.md) spiega ogni schermata passo per passo.
 
-## Usarlo con un assistente AI (MCP)
-
-Facoltativo, per chi usa già un assistente AI come Claude Code o Claude Desktop. Un piccolo programma sul tuo computer permette all'assistente di leggere i tuoi lavori e i tuoi turni, di rispondere a domande come "quanti turni ho a marzo?" e di aggiungere i turni di un calendario che gli dai. Prima di scrivere qualsiasi cosa ti mostra un'anteprima (cosa aggiungerebbe, cosa c'è già, le sovrapposizioni) e aspetta la tua conferma.
-
-Servono Node.js 20 o successivo, Linux o macOS (su Windows dentro WSL, l'ambiente Linux che Windows può eseguire al suo interno) e un account ShiftBook con email e password, con l'email verificata. Un account creato con Google non basta: l'app non permette di aggiungere una password. Se parti da zero su Mac, la guida spiega come aprire il Terminale e installare Node.js.
-
-A differenza di un collegamento in sola lettura, questo scrive nel tuo account: aggiunge turni, segna come svolti o non svolti i turni passati e scrive le note dei turni. Non cancella mai turni e non modifica lavori né impostazioni. Tieni attiva la conferma dell'assistente per queste azioni. L'installazione salva la tua password in un file sul computer: chi può leggere quel file può entrare nel tuo account. Non c'è un server in mezzo: il programma parla direttamente con Firebase, con le stesse regole di sicurezza dell'app. Un limite di sicurezza di 100 scritture e 600 turni in anteprima all'ora ferma un assistente che si ripete in un ciclo.
-
-Installazione, configurazione ed esempi sono nella [guida utente, capitolo 17](./docs/user-guide.it.md#17-shiftbook-e-gli-assistenti-ai-mcp).
-
 ## I tuoi dati
 
 I tuoi turni e i tuoi guadagni li vedi solo tu: non c'è un pannello di amministrazione e non ci sono analytics né pubblicità. I dati stanno su Google Firebase, nella region europea. Dal profilo puoi scaricare tutti i tuoi dati in un file JSON o cancellare l'account con tutto quello che contiene. I dettagli sono in [SECURITY.it.md](./SECURITY.it.md).
